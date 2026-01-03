@@ -70,6 +70,34 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
   }
 
   /* ─────────────────────────────
+     STEP-AWARE INGREDIENT LOGIC
+  ───────────────────────────── */
+
+  List<int>? _ingredientsForCurrentStep() {
+    if (currentStepIndex >= widget.recipe.steps.length) return null;
+
+    final step =
+        widget.recipe.steps[currentStepIndex].toLowerCase();
+
+    // Matches: "first 2 ingredients", "first 4 ingredients"
+    final match =
+        RegExp(r'first\s+(\d+)').firstMatch(step);
+
+    if (match != null) {
+      final count = int.tryParse(match.group(1)!);
+      if (count != null && count > 0) {
+        return List.generate(
+          count,
+          (index) => index,
+        );
+      }
+    }
+
+    // Fallback: highlight all ingredients
+    return null;
+  }
+
+  /* ─────────────────────────────
      STEP CONTROL
   ───────────────────────────── */
 
@@ -101,6 +129,8 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
   @override
   Widget build(BuildContext context) {
     final totalSteps = widget.recipe.steps.length;
+    final highlightedIngredients =
+        _ingredientsForCurrentStep();
 
     return Scaffold(
       backgroundColor: const Color(0xFFF7F8FA),
@@ -110,45 +140,104 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
       ),
       body: Column(
         children: [
-          const SizedBox(height: 16),
-
-          Text(
-            _isLastStep
-                ? "Finished"
-                : "Step ${currentStepIndex + 1} of $totalSteps",
-            style: const TextStyle(
-              fontSize: 14,
-              color: Colors.black54,
-              fontWeight: FontWeight.w500,
+          /* STEP HEADER */
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  _isLastStep
+                      ? "Finished"
+                      : "Step ${currentStepIndex + 1} of $totalSteps",
+                  style: const TextStyle(
+                    fontSize: 13,
+                    color: Colors.black54,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  _isLastStep
+                      ? "All done! Enjoy your homemade meal 🍽️"
+                      : widget.recipe.steps[currentStepIndex],
+                  style: const TextStyle(
+                    fontSize: 18,
+                    height: 1.4,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
             ),
           ),
 
-          const SizedBox(height: 24),
-
+          /* INGREDIENTS PANEL */
           Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Center(
-                child: Text(
-                  _isLastStep
-                      ? "All done!\nEnjoy your homemade meal 🍽️"
-                      : widget.recipe.steps[currentStepIndex],
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: _isLastStep ? 20 : 18,
-                    height: 1.4,
-                    fontWeight:
-                        _isLastStep ? FontWeight.w600 : FontWeight.w500,
+            child: Container(
+              margin: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.04),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
                   ),
-                ),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    "Ingredients",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Expanded(
+                    child: ListView.builder(
+                      itemCount:
+                          widget.recipe.ingredients.length,
+                      itemBuilder: (context, index) {
+                        final isHighlighted =
+                            highlightedIngredients == null ||
+                                highlightedIngredients
+                                    .contains(index);
+
+                        return Padding(
+                          padding:
+                              const EdgeInsets.only(bottom: 8),
+                          child: Text(
+                            "• ${widget.recipe.ingredients[index]}",
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: isHighlighted
+                                  ? FontWeight.w600
+                                  : FontWeight.normal,
+                              color: isHighlighted
+                                  ? Colors.black
+                                  : Colors.black45,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
 
+          /* CONTROLS */
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment:
+                  MainAxisAlignment.spaceBetween,
               children: [
                 IconButton(
                   icon: const Icon(Icons.arrow_back),
@@ -158,13 +247,6 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
                           ? _previousStep
                           : null,
                 ),
-
-                IconButton(
-                  icon: const Icon(Icons.shopping_basket_outlined),
-                  tooltip: "Ingredients",
-                  onPressed: _showIngredients,
-                ),
-
                 IconButton(
                   icon: Icon(
                     _isLastStep
@@ -176,96 +258,11 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
                   onPressed:
                       _isLastStep ? _goHome : _nextStep,
                 ),
-
-                IconButton(
-                  icon: const Icon(Icons.more_horiz),
-                  tooltip: "Menu",
-                  onPressed: _showMenu,
-                ),
               ],
             ),
           ),
         ],
       ),
-    );
-  }
-
-  /* ─────────────────────────────
-     INGREDIENTS & MENU
-  ───────────────────────────── */
-
-  void _showIngredients() {
-    _tts.stop();
-    showModalBottomSheet(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (_) {
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                "Ingredients",
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 16),
-              ...widget.recipe.ingredients.map(
-                (ingredient) => Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Text("• $ingredient"),
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
-  void _showMenu() {
-    _tts.stop();
-    showModalBottomSheet(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (_) {
-        return Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ListTile(
-                leading: const Icon(Icons.restart_alt),
-                title: const Text("Restart Cooking"),
-                onTap: () {
-                  Navigator.pop(context);
-                  setState(() {
-                    currentStepIndex = 0;
-                    _welcomeSpoken = false;
-                  });
-                  _speakWelcome();
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.home_outlined),
-                title: const Text("Back to Home"),
-                onTap: () {
-                  Navigator.pop(context);
-                  _goHome();
-                },
-              ),
-            ],
-          ),
-        );
-      },
     );
   }
 

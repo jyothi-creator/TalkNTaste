@@ -19,7 +19,7 @@ class HomeScreen extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => const RecipeLibraryScreen(),
+                    builder: (_) => RecipeLibraryScreen(),
                   ),
                 );
               },
@@ -45,7 +45,7 @@ class HomeScreen extends StatelessWidget {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (_) => const RecipeLibraryScreen(),
+                            builder: (_) => RecipeLibraryScreen(),
                           ),
                         );
                       },

@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "882775974240",
+    "project_id": "talkntaste-5dfb0",
+    "storage_bucket": "talkntaste-5dfb0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:882775974240:android:cc4ec7227c67e201f73e05",
+        "android_client_info": {
+          "package_name": "com.example.talk_n_taste"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDGcoA7CftyCy7Ed79Z4IHeFDyrsxeUOnY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:882775974240:android:364da992375245dcf73e05",
+        "android_client_info": {
+          "package_name": "com.example.talk_n_taste_new"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDGcoA7CftyCy7Ed79Z4IHeFDyrsxeUOnY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
