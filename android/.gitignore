@@ -1,0 +1,33 @@
+# Flutter
+build/
+.dart_tool/
+.pub/
+.pub-cache/
+
+# Android
+.gradle/
+android/.gradle/
+android/**/build/
+android/local.properties
+.cxx/
+captures/
+
+# iOS
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Keystore
+key.properties
+**/*.keystore
+**/*.jks

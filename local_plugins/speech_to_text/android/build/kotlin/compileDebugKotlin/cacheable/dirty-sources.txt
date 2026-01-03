@@ -1,0 +1,1 @@
+C:\Users\jyothi.parupalli\talk_n_taste\local_plugins\speech_to_text\android\src\main\kotlin\com\csdcorp\speech_to_text\SpeechToTextPlugin.kt
