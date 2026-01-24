@@ -47,3 +47,5 @@ app.*.map.json
 firebase
 firebase.exe
 firebase.cmd
+serviceAccountKey.json
+

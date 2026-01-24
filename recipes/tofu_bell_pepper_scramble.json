@@ -1,0 +1,35 @@
+{
+  "title": "Tofu Bell Pepper Scramble",
+  "status": "draft",
+
+  "dietary": ["Vegetarian"],
+  "purpose": ["Main Dish", "Side Dish"],
+  "methods": ["Stovetop"],
+  "learning": ["Beginner Friendly"],
+
+  "ingredients": [
+    "14 ounces extra firm tofu",
+    "1 medium onion, chopped",
+    "2 green bell peppers, chopped",
+    "1/2 inch ginger or 1/2 tablespoon ginger paste",
+    "4 cloves garlic, chopped (optional)",
+    "2 tablespoons oil",
+    "1/2 teaspoon mustard seeds",
+    "1/2 teaspoon cumin seeds",
+    "1 tablespoon garam masala (optional)",
+    "1 teaspoon salt, or to taste",
+    "1/2 tablespoon red chili powder",
+    "Cilantro, chopped for garnish"
+  ],
+
+  "steps": [
+    "Drain excess water from the tofu by pressing it between two plates with weights for ten minutes or squeeze and drain.",
+    "Heat oil in a sauté pan. Add mustard seeds and cumin seeds and sauté until they splutter.",
+    "Add chopped onion and sauté on medium high until golden brown, about three minutes.",
+    "Add ginger and garlic if using and sauté for one minute.",
+    "Add chopped bell peppers and sauté for about three minutes.",
+    "Add crumbled tofu and sauté for three to four minutes on medium heat until moist but not watery.",
+    "Add salt, red chili powder, and garam masala if using. Mix well and adjust seasoning to taste.",
+    "Turn off the stove and garnish with chopped cilantro."
+  ]
+}

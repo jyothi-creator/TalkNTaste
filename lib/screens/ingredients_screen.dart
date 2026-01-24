@@ -1,100 +1,143 @@
 import 'package:flutter/material.dart';
-import '../models/recipe.dart';
-import 'cooking_mode_screen.dart';
 
 class IngredientsScreen extends StatelessWidget {
-  final Recipe recipe;
+  final dynamic ingredients; // <-- IMPORTANT: dynamic on purpose
+  final VoidCallback onStartCooking;
 
   const IngredientsScreen({
     super.key,
-    required this.recipe,
+    required this.ingredients,
+    required this.onStartCooking,
   });
 
   @override
   Widget build(BuildContext context) {
+    final Map<String, List<String>> normalized =
+        _normalizeIngredients(ingredients);
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F8FA),
       appBar: AppBar(
         title: const Text("Ingredients"),
-        centerTitle: true,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => Navigator.pop(context),
+        ),
       ),
-      body: Column(
-        children: [
-          const SizedBox(height: 12),
-
-          // TITLE / CONTEXT
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Text(
-              "Review ingredients before you start cooking",
-              style: TextStyle(
-                fontSize: 15,
-                color: Colors.black.withOpacity(0.6),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: normalized.entries
+                    .where((e) => e.value.isNotEmpty)
+                    .map<Widget>(
+                      (entry) => IngredientSection(
+                        title: entry.key,
+                        items: entry.value,
+                      ),
+                    )
+                    .toList(),
               ),
             ),
-          ),
-
-          const SizedBox(height: 16),
-
-          // INGREDIENT LIST
-          Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              itemCount: recipe.ingredients.length,
-              itemBuilder: (context, index) {
-                final ingredient = recipe.ingredients[index];
-                return Container(
-                  margin: const EdgeInsets.only(bottom: 12),
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(14),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.04),
-                        blurRadius: 6,
-                        offset: const Offset(0, 3),
-                      ),
-                    ],
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: ElevatedButton(
+                  onPressed: onStartCooking,
+                  child: const Text(
+                    "Cook Step-by-Step",
+                    style: TextStyle(fontSize: 16),
                   ),
-                  child: Text(
-                    ingredient,
-                    style: const TextStyle(
-                      fontSize: 16,
-                    ),
-                  ),
-                );
-              },
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Accepts List<String> OR Map<String, List>
+  Map<String, List<String>> _normalizeIngredients(dynamic raw) {
+    // Case 1: OLD recipes → flat list
+    if (raw is List) {
+      return {
+        "Ingredients": raw.map((e) => e.toString()).toList(),
+      };
+    }
+
+    // Case 2: NEW recipes → categorized map
+    if (raw is Map) {
+      return raw.map<String, List<String>>(
+        (key, value) => MapEntry(
+          _prettyCategory(key.toString()),
+          (value as List).map((e) => e.toString()).toList(),
+        ),
+      );
+    }
+
+    // Fallback (should never happen)
+    return {};
+  }
+
+  String _prettyCategory(String raw) {
+    switch (raw.toLowerCase()) {
+      case 'aromatics':
+        return 'Tempering';
+      case 'fats':
+        return 'Fats & Oils';
+      case 'acid':
+        return 'Liquids & Acids';
+      case 'other':
+        return 'Garnish / Other';
+      default:
+        return raw;
+    }
+  }
+}
+
+class IngredientSection extends StatelessWidget {
+  final String title;
+  final List<String> items;
+
+  const IngredientSection({
+    super.key,
+    required this.title,
+    required this.items,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
             ),
           ),
-
-          // START COOKING CTA
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-            child: SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => CookingModeScreen(recipe: recipe),
+          const SizedBox(height: 8),
+          ...items.map(
+            (item) => Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text("•  "),
+                  Expanded(
+                    child: Text(
+                      item,
+                      style: const TextStyle(fontSize: 16),
                     ),
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(26),
                   ),
-                ),
-                child: const Text(
-                  "Start Cooking",
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
+                ],
               ),
             ),
           ),

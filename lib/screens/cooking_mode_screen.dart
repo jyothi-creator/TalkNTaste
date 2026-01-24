@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+
+import 'legal_screen.dart';
 import '../models/recipe.dart';
 
 class CookingModeScreen extends StatefulWidget {
@@ -12,265 +14,321 @@ class CookingModeScreen extends StatefulWidget {
 }
 
 class _CookingModeScreenState extends State<CookingModeScreen> {
-  late FlutterTts _tts;
+  late FlutterTts flutterTts;
   int currentStepIndex = 0;
-  bool _welcomeSpoken = false;
+  bool _closingScheduled = false;
+  bool _hasInitializedSpeech = false;
 
   @override
   void initState() {
     super.initState();
-    _tts = FlutterTts();
 
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await _configureTts();
-      _speakWelcome();
+    flutterTts = FlutterTts();
+    flutterTts.setLanguage('en-US');
+    flutterTts.setSpeechRate(0.50);
+    flutterTts.setPitch(1.02);
+    flutterTts.setVolume(1.0);
+
+    flutterTts.setCompletionHandler(() {
+      if (_closingScheduled) {
+        _closingScheduled = false;
+        _speakClosingLine();
+      }
     });
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _speakCurrentStep();
+    });
+  }
+
+  Future<void> _speakCurrentStep() async {
+    if (widget.recipe.steps.isEmpty) return;
+
+    await flutterTts.stop();
+
+    setState(() {
+      _hasInitializedSpeech = true;
+    });
+
+    final stepNumber = currentStepIndex + 1;
+    final raw = widget.recipe.steps[currentStepIndex];
+    final adapted = _adaptCookingLanguage(raw, currentStepIndex);
+
+    final totalSteps = widget.recipe.steps.length;
+    _closingScheduled = (currentStepIndex == totalSteps - 1);
+
+    await flutterTts.speak(
+      "Step $stepNumber. $adapted",
+    );
+  }
+
+  Future<void> _speakClosingLine() async {
+    await flutterTts.stop();
+    await flutterTts.speak(
+      "All done — enjoy! You're the chef.",
+    );
+  }
+
+  void _nextStep() {
+    final totalSteps = widget.recipe.steps.length;
+    if (currentStepIndex >= totalSteps - 1) return;
+
+    setState(() {
+      currentStepIndex++;
+    });
+    _speakCurrentStep();
+  }
+
+  void _previousStep() {
+    if (currentStepIndex <= 0) return;
+
+    setState(() {
+      currentStepIndex--;
+    });
+    _speakCurrentStep();
+  }
+
+  String _adaptCookingLanguage(String raw, int stepIndex) {
+    String text = raw;
+
+    // Normalize flame → heat
+    text = text.replaceAll(
+        RegExp(r'\blow flame\b', caseSensitive: false), 'low heat');
+    text = text.replaceAll(
+        RegExp(r'\bmedium flame\b', caseSensitive: false), 'medium heat');
+    text = text.replaceAll(
+        RegExp(r'\bhigh flame\b', caseSensitive: false), 'high heat');
+    text = text.replaceAll(
+        RegExp(r'\bmedium[- ]high flame\b', caseSensitive: false),
+        'medium high heat');
+
+    // Common Indian/recipe phrases → global cooking language
+    text = text.replaceAll(
+        RegExp(r'\buntil water is gone\b', caseSensitive: false),
+        'until the moisture evaporates');
+    text = text.replaceAll(
+        RegExp(r'\buntil most of the water is gone\b', caseSensitive: false),
+        'until most of the moisture evaporates');
+    text = text.replaceAll(
+        RegExp(r'\braw smell\b', caseSensitive: false),
+        'until the raw smell is gone and the spices are cooked through');
+    text = text.replaceAll(
+        RegExp(r'\boil separates\b', caseSensitive: false),
+        'until the oil releases from the masala');
+    text = text.replaceAll(
+        RegExp(r'\bsoft/tender\b', caseSensitive: false),
+        'soft and tender');
+    text = text.replaceAll(
+        RegExp(r'\bsoft\b', caseSensitive: false), 'soft and tender');
+
+    // Time normalization
+    text = text.replaceAll(
+        RegExp(r'\b1-2 min\b|\b1–2 min\b', caseSensitive: false),
+        'a minute or two');
+    text = text.replaceAll(
+        RegExp(r'\b3-4 min\b|\b3–4 min\b', caseSensitive: false),
+        'three to four minutes');
+
+    // Guided + domestic tone
+    text = text.replaceAll(
+        RegExp(r'\buntil tender\b', caseSensitive: false),
+        'until it becomes tender');
+    text = text.replaceAll(
+        RegExp(r'\buntil golden brown\b', caseSensitive: false),
+        'until it turns golden and soft');
+
+    // Ensure proper ending
+    text = text.trim();
+    if (!text.endsWith('.') && !text.endsWith('!') && !text.endsWith('?')) {
+      text = '$text.';
+    }
+
+    // Add gentle sensory cue if appropriate
+    final lower = text.toLowerCase();
+    final looksStateBased = lower.contains('until') ||
+        lower.contains('cook') ||
+        lower.contains('simmer') ||
+        lower.contains('brown') ||
+        lower.contains('soft') ||
+        lower.contains('tender');
+
+    if (looksStateBased && !lower.contains("you'll")) {
+      final cue = _sensoryCueFor(stepIndex);
+      text = '$text $cue';
+    }
+
+    return text;
+  }
+
+  String _sensoryCueFor(int stepIndex) {
+    if (stepIndex % 2 == 0) {
+      return "You'll see it.";
+    } else {
+      return "You'll know it is ready.";
+    }
   }
 
   @override
   void dispose() {
-    _tts.stop();
+    flutterTts.stop();
     super.dispose();
   }
-
-  /* ─────────────────────────────
-     TTS CONFIG
-  ───────────────────────────── */
-
-  Future<void> _configureTts() async {
-    await _tts.setLanguage("en-US");
-    await _tts.setSpeechRate(0.42);
-    await _tts.setPitch(1.05);
-    await _tts.setVolume(1.0);
-    await _tts.awaitSpeakCompletion(true);
-
-    _tts.setCompletionHandler(() {
-      if (!_welcomeSpoken) {
-        _welcomeSpoken = true;
-        _speakCurrentStep();
-      }
-    });
-  }
-
-  void _speakWelcome() {
-    _tts.stop();
-    _tts.speak(
-      "Alright, let’s get cooking. I’ll guide you step by step.",
-    );
-  }
-
-  void _speakCurrentStep() {
-    _tts.stop();
-
-    if (currentStepIndex < widget.recipe.steps.length) {
-      _tts.speak(widget.recipe.steps[currentStepIndex]);
-    } else {
-      _tts.speak("All done! Enjoy your homemade meal.");
-    }
-  }
-
-  /* ─────────────────────────────
-     STEP-AWARE INGREDIENT LOGIC
-  ───────────────────────────── */
-
-  List<int>? _ingredientsForCurrentStep() {
-    if (currentStepIndex >= widget.recipe.steps.length) return null;
-
-    final step =
-        widget.recipe.steps[currentStepIndex].toLowerCase();
-
-    // Matches: "first 2 ingredients", "first 4 ingredients"
-    final match =
-        RegExp(r'first\s+(\d+)').firstMatch(step);
-
-    if (match != null) {
-      final count = int.tryParse(match.group(1)!);
-      if (count != null && count > 0) {
-        return List.generate(
-          count,
-          (index) => index,
-        );
-      }
-    }
-
-    // Fallback: highlight all ingredients
-    return null;
-  }
-
-  /* ─────────────────────────────
-     STEP CONTROL
-  ───────────────────────────── */
-
-  void _nextStep() {
-    if (currentStepIndex < widget.recipe.steps.length) {
-      setState(() {
-        currentStepIndex++;
-      });
-      _speakCurrentStep();
-    }
-  }
-
-  void _previousStep() {
-    if (currentStepIndex > 0) {
-      setState(() {
-        currentStepIndex--;
-      });
-      _speakCurrentStep();
-    }
-  }
-
-  bool get _isLastStep =>
-      currentStepIndex == widget.recipe.steps.length;
-
-  /* ─────────────────────────────
-     UI
-  ───────────────────────────── */
 
   @override
   Widget build(BuildContext context) {
     final totalSteps = widget.recipe.steps.length;
-    final highlightedIngredients =
-        _ingredientsForCurrentStep();
+    final stepNumber = currentStepIndex + 1;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F8FA),
       appBar: AppBar(
-        title: const Text("Cooking Mode"),
-        centerTitle: true,
-      ),
-      body: Column(
-        children: [
-          /* STEP HEADER */
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  _isLastStep
-                      ? "Finished"
-                      : "Step ${currentStepIndex + 1} of $totalSteps",
-                  style: const TextStyle(
-                    fontSize: 13,
-                    color: Colors.black54,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  _isLastStep
-                      ? "All done! Enjoy your homemade meal 🍽️"
-                      : widget.recipe.steps[currentStepIndex],
-                  style: const TextStyle(
-                    fontSize: 18,
-                    height: 1.4,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
-            ),
+        title: Text(widget.recipe.title),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const LegalScreen()),
+              );
+            },
           ),
-
-          /* INGREDIENTS PANEL */
-          Expanded(
-            child: Container(
-              margin: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.04),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    "Ingredients",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Expanded(
-                    child: ListView.builder(
-                      itemCount:
-                          widget.recipe.ingredients.length,
-                      itemBuilder: (context, index) {
-                        final isHighlighted =
-                            highlightedIngredients == null ||
-                                highlightedIngredients
-                                    .contains(index);
-
-                        return Padding(
-                          padding:
-                              const EdgeInsets.only(bottom: 8),
-                          child: Text(
-                            "• ${widget.recipe.ingredients[index]}",
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: isHighlighted
-                                  ? FontWeight.w600
-                                  : FontWeight.normal,
-                              color: isHighlighted
-                                  ? Colors.black
-                                  : Colors.black45,
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-
-          /* CONTROLS */
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-            child: Row(
-              mainAxisAlignment:
-                  MainAxisAlignment.spaceBetween,
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.arrow_back),
-                  tooltip: "Previous",
-                  onPressed:
-                      currentStepIndex > 0 && !_isLastStep
-                          ? _previousStep
-                          : null,
-                ),
-                IconButton(
-                  icon: Icon(
-                    _isLastStep
-                        ? Icons.home_outlined
-                        : Icons.arrow_forward,
-                  ),
-                  tooltip:
-                      _isLastStep ? "Back to Home" : "Next",
-                  onPressed:
-                      _isLastStep ? _goHome : _nextStep,
-                ),
-              ],
-            ),
+          IconButton(
+            icon: const Icon(Icons.home),
+            onPressed: () {
+              flutterTts.stop();
+              Navigator.pop(context);
+            },
           ),
         ],
       ),
+      body: Padding(
+        padding: const EdgeInsets.all(18.0),
+        child: Column(
+          children: [
+            // Yellow step bar
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFE27A),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Text(
+                'Step $stepNumber of $totalSteps',
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+
+            // Step body card
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: Colors.orange.shade200),
+              ),
+              child: Text(
+                widget.recipe.steps[currentStepIndex],
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                  height: 1.3,
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+
+            // Ingredients header
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                'Ingredients',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.grey.shade800,
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+
+            // Ingredients scrollable card
+            Expanded(
+              child: Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade50,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: Colors.grey.shade300),
+                ),
+                child: ScrollConfiguration(
+                  behavior: const _BouncyScrollBehavior(),
+                  child: ListView.builder(
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+                    itemCount: widget.recipe.ingredients.length,
+                    itemBuilder: (context, index) {
+                      final ingredient = widget.recipe.ingredients[index];
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 2.0),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text('•  ',
+                                style: TextStyle(fontSize: 14)),
+                            Expanded(
+                              child: Text(
+                                ingredient,
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.normal,
+                                  height: 1.3,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            // Navigation buttons
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                ElevatedButton(
+                  onPressed:
+                      currentStepIndex > 0 ? () => _previousStep() : null,
+                  child: const Text('Previous'),
+                ),
+                ElevatedButton(
+                  onPressed: () => _nextStep(),
+                  child: const Text('Next'),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
+}
 
-  void _goHome() {
-    _tts.stop();
-    Navigator.of(context).pushNamedAndRemoveUntil(
-      '/',
-      (route) => false,
-    );
+class _BouncyScrollBehavior extends ScrollBehavior {
+  const _BouncyScrollBehavior();
+
+  @override
+  ScrollPhysics getScrollPhysics(BuildContext context) {
+    return const BouncingScrollPhysics();
   }
 }

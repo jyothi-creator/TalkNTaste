@@ -1,0 +1,154 @@
+
+--- 3wuJq2WLCNyzbsJvXfZH ---
+{
+  "title": "Chicken masala sauté",
+  "ingredients": [
+    "1 lb boneless chicken - small pieces/cubes",
+    "1/2 tablespoon ginger garlic paste",
+    "1/2 tablespoon salt",
+    "Pinch turmeric",
+    "3 tablespoons oil",
+    "10 cloves fresh garlic chopped",
+    "1 tablespoon red chili powder (adjust per taste)",
+    "2 tablespoons coriander powder/garam masala",
+    "1 teaspoon cinnamon powder",
+    "2-3 fresh limes squeezed"
+  ],
+  "steps": [
+    "Mix first 4 ingredients (up to turmeric) and and cook until all the water is gone & chicken is soft/tender",
+    "Make a space in the center of the pan, heat oil ",
+    "Add rest of the ingredients, mix well & turn off the stove",
+    "Enjoy with sauted bell pepper & onions or any salads"
+  ]
+}
+
+--- 8xl7FUP6q44hpgXKPl2S ---
+{
+  "title": "Mushroom kurma/Curry",
+  "ingredients": [
+    "oil - 1 - 2 tablespoons",
+    "Basic seasoning ingredients (cumin, mustard, curry leaves)- 1/2 teaspoons each",
+    "Chopped onions-1 medium",
+    "Green chilies -2 slit(optional)",
+    "12 oz mushrooms- washed and cut into ~2 inch   cubes each",
+    "Ginger garlic paste- 1 tablespoon",
+    "Chilly powder- 1-2 teaspoon",
+    "Salt to taste (1/2-1 teaspoon)",
+    "4 tablespoons yogurt",
+    "Garam masala- 1 teaspoon"
+  ],
+  "steps": [
+    "Heat oil, add basic seasoning items & once they start splatter, add green chilies, onions n sauté until golden brown",
+    "Add garlic ginger paste n after 1 min add mushrooms. Mix n cover n cook for 5-6 min on medium high",
+    "When most of the water is gone, add chili powder, salt and yogurt. ",
+    "Cook for another two 2 to 3 minutes",
+    "And garam masala and turn off the stove. Garnish with cilantro if you have"
+  ]
+}
+
+--- 9g2FvVZkUurwRzOL0Q1t ---
+{
+  "title": "Chenna Masala",
+  "ingredients": [
+    "1 Cup dry chenna",
+    "3 tablespoons MDH Chenna masala",
+    "1 tablespoon oil ",
+    "1 black cardamom & 2-3 cloves"
+  ],
+  "steps": [
+    "Slow cook dry chenna for 3-4 hours on high until chenna is soft (if insta pot - pressure cook for 15 min) ",
+    "Add MDH chenna masala and leave another 30 min",
+    "Heat oil with cardamom and cloves and pour it to soft Chenna masala. Adjust salt per your taste."
+  ]
+}
+
+--- NgZagGeGLBd8M49xzcNC ---
+{
+  "title": "Lemon Rice",
+  "steps": [
+    "Sauté: heat oil and roast red chilli, mustard, urad dal, chana dal",
+    "Add green chilli, 2 inch ginger and roast well, add curry leaves",
+    "turn off the flame and add hing, turmeric and salt",
+    "MIX- mix well rice with the seasoning and add lemon juice."
+  ],
+  "ingredients": [
+    "2 tbsp oil",
+    "½ cup peanuts or cashew halves",
+    "1 tsp mustard seeds",
+    "1 tsp urad dal",
+    "1 tsp chana dal",
+    "2 dried red chillies",
+    "1 green chilli",
+    "2 inch ginger",
+    "Curry leaves",
+    "Salt to taste (~2 tspoons)",
+    "Cooked rice",
+    "Lemon juice (2 medium limes or ~3 table spoons of lemon juice)"
+  ]
+}
+
+--- cubuDCth87QbvUoWpzbe ---
+{
+  "title": "Upma/Cream of Wheat Porridge",
+  "ingredients": [
+    " 2 tablespoons ghee n 1 tablespoon oil",
+    "1 tablespoon mustard seeds",
+    "2 tablespoons each chenna dal & urad dal",
+    " 15 cashews ",
+    "1 inch piece ginger finely chopped",
+    "2 medium red onions, & 3-4 green chili - sliced",
+    "15-20 curry leaves & ½ bunch cilantro both chopped",
+    " 1 cup Soji"
+  ],
+  "steps": [
+    "Heat oil and add dals, cashews and mustard.",
+    "When turned light red, add curry leaves, green chili and onions and ginger.",
+    "Once onions are translucent, add 2 3/4th cups water n salt.",
+    "Once you see the water bubbling, turn to low heat and add soji by continuously stirring until it thickens.",
+    "leave it on simmer for five minutes & garnish with cilantro."
+  ]
+}
+
+--- spinach_dal ---
+{
+  "dietary": [
+    "Vegetarian"
+  ],
+  "purpose": [
+    "Everyday Cooking",
+    "Healthy"
+  ],
+  "methods": [
+    "Instant Pot"
+  ],
+  "ingredients": [
+    "Moong dal or Toor dal – 1 cup",
+    "Spinach (fresh or frozen) – 1 lb",
+    "Onion (large, chopped) – 1",
+    "Tamarind (small lime-sized) OR Lime juice – 1 tbsp",
+    "Water – 1 cup",
+    "Salt – 3/4 to 1 tsp",
+    "Red chili powder – 1/2 tsp OR Green chilies (slit) – 3 (medium spice)",
+    "Seasoning:",
+    "Ghee – 1 tbsp",
+    "Mustard seeds – 1/4 tsp",
+    "Cumin seeds – 1/4 tsp",
+    "Garlic (optional, sliced) – 2 to 3 cloves",
+    "Curry leaves (optional) – 8 to 10",
+    "Hing / Asafoetida (optional) – a pinch"
+  ],
+  "learning": [
+    "Beginner Friendly",
+    "Instant Pot Basics"
+  ],
+  "title": "Spinach Dal (Instant Pot)",
+  "steps": [
+    "Wash the dal and add the first 4 ingredients with water to the Instant Pot. Mix well.",
+    "Close the lid and pressure cook on manual high pressure for 3 minutes.",
+    "Let pressure release naturally, then add salt and chili powder or green chilies on low sauté.",
+    "If using lime instead of tamarind, add lime juice now and mix.",
+    "Prepare the seasoning and pour it over the dal.",
+    "Sauté for 2 minutes and turn off."
+  ],
+  "status": "draft"
+}
