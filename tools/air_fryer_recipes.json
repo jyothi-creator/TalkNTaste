@@ -1,0 +1,188 @@
+[
+  {
+    "title": "Crispy Potatoes",
+    "appliance": "air_fryer",
+    "category": ["air_fryer"],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Potatoes – 3 medium",
+      "Olive oil – 1 tbsp",
+      "Salt – to taste",
+      "Paprika – ½ tsp",
+      "Black pepper – ¼ tsp"
+    ],
+    "steps": [
+      "Cut potatoes into wedges.",
+      "Toss with oil, salt, paprika, and pepper.",
+      "Air fry at 400°F for 15 minutes, shaking once.",
+      "Rest for 2 minutes before serving."
+    ]
+  },
+  {
+    "title": "Paneer Bites",
+    "appliance": "air_fryer",
+    "category": ["air_fryer"],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Paneer – 200 g cubes",
+      "Oil – 1 tbsp",
+      "Chili powder – ½ tsp",
+      "Turmeric – ¼ tsp",
+      "Salt – to taste"
+    ],
+    "steps": [
+      "Toss paneer with oil and spices.",
+      "Place in air fryer basket.",
+      "Air fry at 380°F for 10 minutes.",
+      "Serve hot."
+    ]
+  },
+  {
+    "title": "Roasted Broccoli",
+    "appliance": "air_fryer",
+    "category": ["air_fryer"],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Broccoli florets – 3 cups",
+      "Olive oil – 1 tbsp",
+      "Salt – to taste",
+      "Garlic powder – ½ tsp",
+      "Lemon juice – 1 tsp"
+    ],
+    "steps": [
+      "Toss broccoli with oil, salt, and garlic powder.",
+      "Air fry at 390°F for 8 minutes.",
+      "Drizzle with lemon juice.",
+      "Serve warm."
+    ]
+  },
+  {
+    "title": "Spiced Chickpeas",
+    "appliance": "air_fryer",
+    "category": ["air_fryer"],
+    "diet": "vegan",
+    "ingredients": [
+      "Cooked chickpeas – 1½ cups",
+      "Oil – 1 tbsp",
+      "Cumin powder – ½ tsp",
+      "Paprika – ½ tsp",
+      "Salt – to taste"
+    ],
+    "steps": [
+      "Dry chickpeas thoroughly.",
+      "Toss with oil and spices.",
+      "Air fry at 390°F for 12 minutes.",
+      "Cool slightly before serving."
+    ]
+  },
+  {
+    "title": "Stuffed Bell Peppers",
+    "appliance": "air_fryer",
+    "category": ["air_fryer"],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Bell peppers – 2 halved",
+      "Cooked rice – 1 cup",
+      "Salt – to taste",
+      "Oil – 1 tsp",
+      "Cheese – ¼ cup"
+    ],
+    "steps": [
+      "Mix rice with salt and oil.",
+      "Stuff mixture into peppers.",
+      "Top with cheese.",
+      "Air fry at 375°F for 10 minutes."
+    ]
+  },
+  {
+    "title": "Crispy Tofu Cubes",
+    "appliance": "air_fryer",
+    "category": ["air_fryer"],
+    "diet": "vegan",
+    "ingredients": [
+      "Firm tofu – 200 g",
+      "Oil – 1 tbsp",
+      "Cornstarch – 1 tsp",
+      "Salt – to taste",
+      "Pepper – ¼ tsp"
+    ],
+    "steps": [
+      "Cut tofu into cubes.",
+      "Toss with oil, cornstarch, salt, and pepper.",
+      "Air fry at 390°F for 12 minutes.",
+      "Serve immediately."
+    ]
+  },
+  {
+    "title": "Garlic Green Beans",
+    "appliance": "air_fryer",
+    "category": ["air_fryer"],
+    "diet": "vegan",
+    "ingredients": [
+      "Green beans – 2 cups",
+      "Olive oil – 1 tbsp",
+      "Garlic powder – ½ tsp",
+      "Salt – to taste"
+    ],
+    "steps": [
+      "Toss beans with oil and seasoning.",
+      "Air fry at 390°F for 8 minutes.",
+      "Shake halfway.",
+      "Serve warm."
+    ]
+  },
+  {
+    "title": "Air Fried Cauliflower",
+    "appliance": "air_fryer",
+    "category": ["air_fryer"],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Cauliflower florets – 3 cups",
+      "Oil – 1 tbsp",
+      "Paprika – ½ tsp",
+      "Salt – to taste"
+    ],
+    "steps": [
+      "Toss cauliflower with oil and spices.",
+      "Air fry at 390°F for 12 minutes.",
+      "Shake once.",
+      "Serve hot."
+    ]
+  },
+  {
+    "title": "Sweet Potato Fries",
+    "appliance": "air_fryer",
+    "category": ["air_fryer"],
+    "diet": "vegan",
+    "ingredients": [
+      "Sweet potatoes – 2",
+      "Oil – 1 tbsp",
+      "Salt – to taste",
+      "Paprika – ½ tsp"
+    ],
+    "steps": [
+      "Cut sweet potatoes into sticks.",
+      "Toss with oil and seasoning.",
+      "Air fry at 400°F for 14 minutes.",
+      "Serve warm."
+    ]
+  },
+  {
+    "title": "Zucchini Coins",
+    "appliance": "air_fryer",
+    "category": ["air_fryer"],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Zucchini – 2 sliced",
+      "Oil – 1 tbsp",
+      "Salt – to taste",
+      "Italian seasoning – ½ tsp"
+    ],
+    "steps": [
+      "Toss zucchini with oil and seasoning.",
+      "Arrange in basket.",
+      "Air fry at 380°F for 8 minutes.",
+      "Serve immediately."
+    ]
+  }
+]

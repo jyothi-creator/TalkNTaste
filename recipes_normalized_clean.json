@@ -1,0 +1,1452 @@
+
+  {
+    "id": "air-fried-baby-carrots",
+    "title": "Air Fried Baby Carrots",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "vegan",
+    "ingredients": [
+      "Baby carrots – 2 cups",
+      "Olive oil – 1 tbsp",
+      "Salt – to taste",
+      "Honey or maple syrup – 1 tsp"
+    ],
+    "status": "published",
+    "createdBy": "system",
+    "steps": [
+      "Air fry at 390°F for 12 minutes.",
+      "Drizzle honey or syrup.",
+      "Serve warm."
+    ]
+  },
+  {
+    "id": "air-fried-cauliflower",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Cauliflower florets – 3 cups",
+      "Oil – 1 tbsp",
+      "Paprika – ½ tsp",
+      "Salt – to taste"
+    ],
+    "steps": [
+      "Toss cauliflower with oil and spices.",
+      "Air fry at 390°F for 12 minutes.",
+      "Shake once.",
+      "Serve hot."
+    ],
+    "status": "published",
+    "createdBy": "system",
+    "title": "Roasted Cauliflower"
+  },
+  {
+    "id": "air-fried-chicken-tenders",
+    "title": "Air Fryer – Air Fried Chicken Tenders",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "non_vegetarian",
+    "ingredients": [
+      "Chicken tenders – 1 lb",
+      "Olive oil – 1 tbsp",
+      "Salt – to taste",
+      "Paprika – ½ tsp",
+      "Garlic powder – ½ tsp"
+    ],
+    "steps": [
+      "Toss chicken with oil and spices.",
+      "Arrange in air fryer basket.",
+      "Air fry at 380°F for 12 minutes.",
+      "Flip once and serve."
+    ],
+    "status": "published",
+    "createdBy": "system"
+  },
+  {
+    "id": "air-fried-corn-ribs",
+    "title": "Air Fried Corn Ribs",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Corn on the cob – 2 quartered",
+      "Olive oil – 1 tbsp",
+      "Salt – to taste",
+      "Paprika – ½ tsp"
+    ],
+    "status": "published",
+    "createdBy": "system",
+    "steps": [
+      "Place carefully in basket.",
+      "Air fry at 400°F for 12 minutes.",
+      "Serve warm."
+    ]
+  },
+  {
+    "id": "air-fried-mushrooms",
+    "title": "Air Fried Mushrooms",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Button mushrooms – 3 cups",
+      "Olive oil – 1 tbsp",
+      "Salt – to taste",
+      "Black pepper – ¼ tsp",
+      "Garlic powder – ½ tsp"
+    ],
+    "status": "published",
+    "createdBy": "system",
+    "steps": [
+      "Clean and halve mushrooms.",
+      "Air fry at 390°F for 10 minutes.",
+      "Shake once and serve."
+    ]
+  },
+  {
+    "id": "air-fried-salmon-bites",
+    "title": "Air Fried Salmon Bites",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "non_vegetarian",
+    "ingredients": [
+      "Salmon – 1 lb cubes",
+      "Olive oil – 1 tbsp",
+      "Salt – to taste",
+      "Paprika – ½ tsp",
+      "Lemon juice – 1 tsp"
+    ],
+    "steps": [
+      "Toss salmon with oil and spices.",
+      "Arrange in basket.",
+      "Air fry at 390°F for 9 minutes.",
+      "Finish with lemon juice."
+    ],
+    "status": "published",
+    "createdBy": "system"
+  },
+  {
+    "id": "air-fried-shrimp",
+    "title": "Air Fried Shrimp",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "non_vegetarian",
+    "ingredients": [
+      "Shrimp – 1 lb peeled",
+      "Olive oil – 1 tbsp",
+      "Salt – to taste",
+      "Chili powder – ½ tsp",
+      "Garlic powder – ½ tsp"
+    ],
+    "steps": [
+      "Toss shrimp with oil and spices.",
+      "Arrange in basket.",
+      "Air fry at 380°F for 8 minutes.",
+      "Serve immediately."
+    ],
+    "status": "published",
+    "createdBy": "system"
+  },
+  {
+    "id": "air-fryer-aloo-wedges",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Potatoes – 3 medium",
+      "Oil – 1 tbsp",
+      "Salt – to taste",
+      "Paprika – ½ tsp",
+      "Garam masala – ½ tsp"
+    ],
+    "steps": [
+      "Cut potatoes into wedges and toss with oil and spices.",
+      "Preheat air fryer to 400°F.",
+      "Place wedges in the basket.",
+      "Air fry for 18 minutes, shaking twice.",
+      "Serve crisp."
+    ],
+    "voiceOptimized": true,
+    "status": "published",
+    "createdBy": "system",
+    "title": "Air Fryer – Aloo Wedges"
+  },
+  {
+    "id": "air-fryer-broccoli-roast",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer",
+      "quick_no_fuss"
+    ],
+    "diet": "vegan",
+    "ingredients": [
+      "Broccoli florets – 3 cups",
+      "Oil – 1 tbsp",
+      "Salt – to taste",
+      "Garlic powder – ½ tsp"
+    ],
+    "voiceOptimized": true,
+    "status": "published",
+    "createdBy": "system",
+    "title": "Air Fryer – Broccoli Roast",
+    "steps": [
+      "Preheat air fryer to 390°F.",
+      "Place broccoli in the basket.",
+      "Air fry for 10 minutes, shaking once.",
+      "Serve immediately."
+    ]
+  },
+  {
+    "id": "air-fryer-chicken-65",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "non_vegetarian",
+    "ingredients": [
+      "Boneless chicken – 1 lb",
+      "Plain yogurt – ¼ cup",
+      "Chili powder – 1 tsp",
+      "Ginger garlic paste – 1 tsp",
+      "Salt – to taste",
+      "Curry leaves chopped –  8-10",
+      "Green chillis sliced",
+      "Oil spray – as needed"
+    ],
+    "steps": [
+      "Mix chicken with yogurt, spices, and salt.",
+      "Preheat air fryer to 380°F.",
+      "Arrange chicken evenly in the basket.",
+      "Spray lightly with oil.",
+      "Air fry for 14 minutes, add green chilli, curry leaves & flipp half way.",
+      "Serve hot."
+    ],
+    "voiceOptimized": true,
+    "status": "published",
+    "createdBy": "system",
+    "title": "Air Fryer – Chicken 65"
+  },
+  {
+    "id": "air-fryer-corn-chaat",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Corn kernels – 2 cups",
+      "Oil – 1 tsp",
+      "Salt – to taste",
+      "Chaat masala – ½ tsp",
+      "Lemon juice – 1 tbsp"
+    ],
+    "steps": [
+      "Toss corn with oil and salt.",
+      "Preheat air fryer to 400°F.",
+      "Air fry corn for 10 minutes.",
+      "Sprinkle chaat masala and lemon juice.",
+      "Mix and serve."
+    ],
+    "voiceOptimized": true,
+    "status": "published",
+    "createdBy": "system",
+    "title": "Air Fryer – Corn Chaat"
+  },
+  {
+    "id": "air-fryer-fish-fry",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "non_vegetarian",
+    "ingredients": [
+      "Fish fillets – 1 lb",
+      "Chili powder – 1 tsp",
+      "Turmeric – ¼ tsp",
+      "Salt – to taste",
+      "Lemon juice - 1 tbsp",
+      "Garlic powder – 1 tsp",
+      "Oil spray – as needed"
+    ],
+    "steps": [
+      "Rub fish with spices, garlic, salt and lemon juice.",
+      "Preheat air fryer to 380°F.",
+      "Place fish in the basket.",
+      "Spray lightly with oil.",
+      "Air fry for 10 minutes, flipping once.",
+      "Serve hot."
+    ],
+    "voiceOptimized": true,
+    "status": "published",
+    "createdBy": "system",
+    "title": "Air Fryer – Fish Fry"
+  },
+  {
+    "id": "air-fryer-gobi-roast",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer",
+      "quick_no_fuss"
+    ],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Cauliflower florets – 3 cups",
+      "Oil – 1 tbsp",
+      "Salt – to taste",
+      "Turmeric – ¼ tsp",
+      "Chili powder – ½ tsp"
+    ],
+    "steps": [
+      "Toss cauliflower with oil and spices.",
+      "Preheat air fryer to 390°F.",
+      "Place florets in a single layer.",
+      "Air fry for 15 minutes, shaking halfway.",
+      "Serve immediately."
+    ],
+    "voiceOptimized": true,
+    "status": "published",
+    "createdBy": "system",
+    "title": "Air Fryer – Gobi Roast"
+  },
+  {
+    "id": "air-fryer-masala-peanuts",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "vegan",
+    "ingredients": [
+      "Raw peanuts – 2 cups",
+      "Oil – 1 tsp",
+      "Salt – to taste",
+      "Chili powder – ½ tsp",
+      "Turmeric – ¼ tsp"
+    ],
+    "steps": [
+      "Toss peanuts with oil and spices.",
+      "Preheat air fryer to 350°F.",
+      "Place peanuts in the basket.",
+      "Air fry for 12 minutes, shaking twice.",
+      "Cool slightly and serve."
+    ],
+    "voiceOptimized": true,
+    "status": "published",
+    "createdBy": "system",
+    "title": "Air Fryer – Masala Peanuts"
+  },
+  {
+    "id": "air-fryer-paneer-cutlets",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Grated paneer – 1 cup",
+      "Boiled potato – 1 medium",
+      "Salt – to taste",
+      "Garam masala – ½ tsp",
+      "Oil spray – as needed"
+    ],
+    "steps": [
+      "Mix paneer, potato, and spices.",
+      "Shape into small cutlets.",
+      "Preheat air fryer to 380°F.",
+      "Place cutlets in the basket.",
+      "Spray with oil and air fry for 12 minutes.",
+      "Serve warm."
+    ],
+    "voiceOptimized": true,
+    "status": "published",
+    "createdBy": "system",
+    "title": "Air Fryer – Paneer Cutlets"
+  },
+  {
+    "id": "air-fryer-paneer-tikka",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer",
+      "quick_no_fuss"
+    ],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Paneer cubes – 2 cups",
+      "Thick yogurt – ½ cup",
+      "Garam masala – 1 tsp",
+      "Red chili powder – ½ tsp",
+      "Salt – to taste",
+      "Oil spray – as needed"
+    ],
+    "steps": [
+      "Mix paneer with yogurt, spices, and salt.",
+      "Preheat air fryer to 380°F.",
+      "Arrange paneer in the basket.",
+      "Spray lightly with oil.",
+      "Air fry for 10 minutes, shaking once.",
+      "Serve hot."
+    ],
+    "voiceOptimized": true,
+    "status": "published",
+    "createdBy": "system",
+    "title": "Air Fryer – Paneer Tikka"
+  },
+  {
+    "id": "air-fryer-sweet-potato-cubes",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer",
+      "quick_no_fuss"
+    ],
+    "diet": "vegan",
+    "ingredients": [
+      "Sweet potato cubes – 3 cups",
+      "Oil – 1 tbsp",
+      "Salt – to taste",
+      "Cumin powder – ½ tsp"
+    ],
+    "voiceOptimized": true,
+    "status": "published",
+    "createdBy": "system",
+    "title": "Air Fryer – Sweet Potato Cubes",
+    "steps": [
+      "Preheat air fryer to 390°F.",
+      "Place cubes in the basket.",
+      "Air fry for 15 minutes, shaking halfway.",
+      "Serve warm."
+    ]
+  },
+  {
+    "id": "cauliflower_tomato_curry",
+    "dietary": [
+      "Vegetarian"
+    ],
+    "purpose": [
+      "Main Dish",
+      "Side Dish"
+    ],
+    "methods": [
+      "Stovetop"
+    ],
+    "ingredients": [
+      "1 tablespoon oil",
+      "1/2 teaspoon mustard seeds",
+      "1/2 teaspoon cumin seeds",
+      "2 green chilies, chopped (optional)",
+      "1 medium onion, chopped",
+      "3 large tomatoes, cut into pieces",
+      "1/2 tablespoon ginger garlic paste",
+      "1 medium cauliflower, cut into 1 inch florets",
+      "1 tsp salt to taste",
+      "1 tsp red chili powder to taste"
+    ],
+    "learning": [
+      "Beginner Friendly"
+    ],
+    "title": "Cauliflower Tomato Curry",
+    "status": "draft",
+    "steps": [
+      "Heat oil in a pan. Add mustard seed & cumin seeds and wait for 30 sec until splutter.",
+      "Add green chilies if using, and chopped onion. Cook until the onion turns light brown.",
+      "Add ginger garlic paste and saute for 30 sec.",
+      "Add tomatoes and sauté until they soften and turn slightly golden.",
+      "Add cauliflower florets, salt, and red chili powder. Mix well and cook covered for 6-7 minutes, until the cauliflower is tender. Goes well with naan roti, rice, warm salad, etc."
+    ]
+  },
+  {
+    "id": "chenna_masala",
+    "dietary": [
+      "Vegetarian"
+    ],
+    "purpose": [
+      "Everyday Cooking"
+    ],
+    "methods": [
+      "Instant Pot",
+      "Stovetop"
+    ],
+    "ingredients": [
+      "Dry chenna (chickpeas) – 1 cup",
+      "MDH Chenna Masala – 3 tbsp",
+      "Oil – 1 tbsp",
+      "Black cardamom – 1",
+      "Cloves – 2 to 3",
+      "Salt – to taste"
+    ],
+    "learning": [
+      "Beginner Friendly"
+    ],
+    "title": "Chenna Masala",
+    "status": "draft",
+    "steps": [
+      {
+        "type": "technique",
+        "techniqueId": "NI-HERITAGE-FINISH",
+        "optional": true
+      },
+      "Soak chenna overnight and cook until soft (stovetop: 3 to 4 hours, Instant Pot: pressure cook 15 minutes with natural release).",
+      "Add MDH chenna masala and simmer for 30 minutes.",
+      "Heat oil in a small pan, add cardamom and cloves, and let them sizzle."
+    ]
+  },
+  {
+    "id": "chicken_keema_minced_masala_saut",
+    "dietary": [
+      "Non-Vegetarian"
+    ],
+    "purpose": [
+      "Main Dish"
+    ],
+    "methods": [
+      "Stovetop"
+    ],
+    "ingredients": [
+      "1 lb ground chicken or turkey",
+      "1/2 tablespoon ginger garlic paste",
+      "1/2 tablespoon salt",
+      "Pinch of turmeric",
+      "3 tablespoons oil",
+      "1 green bell pepper, chopped",
+      "1 medium onion, chopped",
+      "6 cloves fresh garlic, chopped",
+      "1 tablespoon red chili powder (adjust to taste)",
+      "2 tablespoons coriander powder or garam masala",
+      "1 teaspoon cinnamon powder",
+      "Juice of 1 fresh lime",
+      "10 to 15 sprigs cilantro, chopped with stems"
+    ],
+    "learning": [
+      "Beginner Friendly"
+    ],
+    "title": "Chicken Keema (Minced) Masala Sauté",
+    "status": "draft",
+    "steps": [
+      "Mix first 3 ingredients along with turmeric & Cook for ~15 min on medium high until most of the water evaporates.",
+      "Make space in the center of the pan and heat the oil.",
+      "Add remaining ingredients, mix well and cook covered on medium for 5 min & turn off the stove.",
+      "Garnish with cilantro & serve hot. Goes well with rice, roti/naan, lettus wraps, dosa, etc"
+    ]
+  },
+  {
+    "id": "chicken_masala_saute",
+    "dietary": [
+      "Non-Vegetarian"
+    ],
+    "purpose": [
+      "Quick Meals"
+    ],
+    "methods": [
+      "Stovetop"
+    ],
+    "ingredients": [
+      "Boneless chicken (cut into ~1/4 inch cubes) – 1 lb",
+      "Ginger garlic paste – 1/2 tbsp",
+      "Salt – 1/2 to 3/4 tsp",
+      "Turmeric – a pinch",
+      "Oil – 3 tbsp",
+      "Garlic (fresh, chopped) – 4-6 cloves",
+      "Red chili powder – 1 tbsp (adjust to your spice level)",
+      "Coriander powder or Garam masala – 1 tbsp",
+      "Cinnamon powder – 1 tsp",
+      "Lime juice – 1 to 2 limes",
+      "Washed & chopped cilantro (optional) – ~10 with stems"
+    ],
+    "learning": [
+      "Beginner Friendly"
+    ],
+    "title": "Chicken Masala Sauté",
+    "status": "draft",
+    "steps": [
+      "Add the first 4 ingredients to a pan and cook on medium heat until the chicken is tender and moisture evaporates.",
+      "Push the chicken aside, add oil to the center of the pan, and heat.",
+      "Add chili powder, coriander powder or garam masala, and cinnamon. Mix well.",
+      "Turn off heat, add chopped garlic, lime juice, cilantro, and toss gently.",
+      "Serve hot with sautéed bell peppers, onions, or a fresh salad. Goes well with naan roti, lettus wraps, tortilla wraps, etc."
+    ]
+  },
+  {
+    "id": "chicken_meatballs",
+    "dietary": [
+      "Non-Vegetarian"
+    ],
+    "purpose": [
+      "Main Dish"
+    ],
+    "methods": [
+      "Stovetop",
+      "Baking"
+    ],
+    "learning": [
+      "Beginner Friendly"
+    ],
+    "title": "Chicken Meatballs",
+    "status": "draft",
+    "ingredients": [
+      "1 pound ground chicken",
+      "1 large egg, lightly beaten",
+      "1/2 cup breadcrumbs o almond flour",
+      "1/3 to 1/2 cup grated Parmesan cheese",
+      "1 tablespoon olive oil",
+      "1 teaspoon garlic powder or 2 fresh garlic cloves, minced",
+      "1 teaspoon onion powder (optional)",
+      "1/2 teaspoon salt",
+      "1/4 teaspoon black pepper",
+      "Olive oil for cooking",
+      "16 oz bottle of Marinara sauce (optional)",
+      "Shredded mozzarella cheese (optional)",
+      "Extra Parmesan cheese (optional)"
+    ],
+    "steps": [
+      "Lightly wet your hands and form the mixture into golf ball sized meatballs.",
+      "For baking, place the meatballs on a parchment lined baking sheet and bake at 400F degrees for 15 - 18 min.",
+      "To use with sauce: Simmer 16 oz marinara sauce in a sauce pan and add cooked meat balls, bring to a simmer for 2-3 min, then top with mozzarella & extra Parmesan if desired,"
+    ]
+  },
+  {
+    "id": "cottage_cheese_pakodas",
+    "dietary": [
+      "Vegetarian"
+    ],
+    "purpose": [
+      "Snack",
+      "Appetizer"
+    ],
+    "methods": [
+      "Deep Frying"
+    ],
+    "ingredients": [
+      "16 ounces cottage cheese",
+      "16 ounces whole wheat flour",
+      "1 tablespoon corn starch or rice flour",
+      "1 tablespoon cumin seeds",
+      "1 medium red onion, chopped",
+      "3 to 4 green chilies, chopped",
+      "1 inch ginger, grated",
+      "1/4 teaspoon salt",
+      "1 tablespoon water",
+      "Oil for deep frying"
+    ],
+    "learning": [
+      "Beginner Friendly"
+    ],
+    "title": "Air Fryer – Cottage Cheese Pakodas",
+    "steps": [
+      "Heat oil for deep frying to about three hundred seventy five degrees Fahrenheit.",
+      "In a bowl, mix salt, cumin seeds, whole wheat flour, and corn starch or rice flour.",
+      "Add cottage cheese to the dry mixture and mix until well combined.",
+      "Add chopped onion, green chilies, ginger, and water. Mix gently to form a soft dough.",
+      "Take loose walnut sized portions of the dough and carefully place them into the hot oil.",
+      "Fry until the pakodas are golden brown and crisp.",
+      "Remove and place on a plate lined with paper towels to drain excess oil.",
+      "Serve hot, or store and re crisp later in an air fryer."
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "crispy-brussels-sprouts",
+    "title": "Crispy Brussels Sprouts",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "vegan",
+    "ingredients": [
+      "Brussels sprouts – 3 cups halved",
+      "Olive oil – 1 tbsp",
+      "Salt – to taste",
+      "Garlic powder – ½ tsp"
+    ],
+    "status": "published",
+    "createdBy": "system",
+    "steps": [
+      "Air fry at 390°F for 14 minutes.",
+      "Shake once.",
+      "Serve hot."
+    ]
+  },
+  {
+    "id": "crispy-okra-fries",
+    "title": "Crispy Okra Fries",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Okra – 250 g sliced",
+      "Oil – 1 tbsp",
+      "Cornstarch – 1 tsp",
+      "Salt – to taste",
+      "Chili powder – ½ tsp"
+    ],
+    "steps": [
+      "Dry okra thoroughly.",
+      "Toss with oil, cornstarch, and spices.",
+      "Air fry at 400°F for 12 minutes.",
+      "Shake once and serve."
+    ],
+    "status": "published",
+    "createdBy": "system"
+  },
+  {
+    "id": "crispy-potatoes",
+    "title": "Crispy Potatoes",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Potatoes – 3 medium",
+      "Olive oil – 1 tbsp",
+      "Salt – to taste",
+      "Paprika – ½ tsp",
+      "Black pepper – ¼ tsp"
+    ],
+    "steps": [
+      "Cut potatoes into wedges.",
+      "Toss with oil, salt, paprika, and pepper.",
+      "Air fry at 400°F for 15 minutes, shaking once.",
+      "Rest for 2 minutes before serving."
+    ],
+    "status": "published",
+    "createdBy": "system"
+  },
+  {
+    "id": "crispy-tofu-cubes",
+    "title": "Crispy Tofu Cubes",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "vegan",
+    "ingredients": [
+      "Firm tofu – 200 g",
+      "Oil – 1 tbsp",
+      "Cornstarch – 1 tsp",
+      "Salt – to taste",
+      "Pepper – ¼ tsp"
+    ],
+    "steps": [
+      "Cut tofu into cubes.",
+      "Toss with oil, cornstarch, salt, and pepper.",
+      "Air fry at 390°F for 12 minutes.",
+      "Serve immediately."
+    ],
+    "status": "published",
+    "createdBy": "system"
+  },
+  {
+    "id": "garlic-green-beans",
+    "title": "Garlic Green Beans",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "vegan",
+    "ingredients": [
+      "Green beans – 2 cups",
+      "Olive oil – 1 tbsp",
+      "Garlic powder – ½ tsp",
+      "Salt – to taste"
+    ],
+    "status": "published",
+    "createdBy": "system",
+    "steps": [
+      "Air fry at 390°F for 8 minutes.",
+      "Shake halfway.",
+      "Serve warm."
+    ]
+  },
+  {
+    "id": "hawaiian_cheese_ball_for_crackers",
+    "dietary": [
+      "Vegetarian"
+    ],
+    "purpose": [
+      "Appetizer",
+      "Snack"
+    ],
+    "methods": [
+      "No-Cook"
+    ],
+    "ingredients": [
+      "2 packets low-fat cream cheese",
+      "1/2 bell pepper, finely chopped",
+      "1 cup pecans, finely chopped",
+      "8 ounces crushed pineapple, well drained"
+    ],
+    "learning": [
+      "Beginner Friendly"
+    ],
+    "title": "Hawaiian Cheese Ball for Crackers",
+    "status": "draft",
+    "steps": [
+      "Add the chopped bell pepper and half of the chopped pecans. Mix well.",
+      "Cover and refrigerate until ready to serve.",
+      "Before serving, roll or sprinkle the remaining pecans over the cheese ball."
+    ]
+  },
+  {
+    "id": "instant-pot-chickpea-curry",
+    "title": "Instant Pot Chickpea Curry",
+    "appliance": "instant_pot",
+    "category": [
+      "instant_pot",
+      "indian"
+    ],
+    "diet": "vegan",
+    "ingredients": [
+      "Cooked chickpeas – 2 cups",
+      "Water – 1 cup",
+      "Curry powder – 1 tsp",
+      "Salt – to taste"
+    ],
+    "status": "published",
+    "createdBy": "system",
+    "steps": [
+      "Add chickpeas, water, curry powder, and salt to Instant Pot.",
+      "Pressure cook on High for 6 minutes."
+    ]
+  },
+  {
+    "id": "instant-pot-dal",
+    "title": "Instant Pot Dal",
+    "appliance": "instant_pot",
+    "category": [
+      "instant_pot",
+      "indian"
+    ],
+    "diet": "vegetarian",
+    "status": "published",
+    "createdBy": "system",
+    "ingredients": [
+      "Toor dal – 1 cup",
+      "Water – 3 cups",
+      "Salt – to taste",
+      "Turmeric – ¼ tsp"
+    ],
+    "steps": [
+      "Add dal, water, salt, and turmeric to Instant Pot.",
+      "Pressure cook on High for 10 minutes."
+    ]
+  },
+  {
+    "id": "instant-pot-khichdi",
+    "title": "Instant Pot Khichdi",
+    "appliance": "instant_pot",
+    "category": [
+      "instant_pot",
+      "indian"
+    ],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Rice – ½ cup",
+      "Moong dal – ½ cup",
+      "Water – 3 cups",
+      "Salt – to taste"
+    ],
+    "status": "published",
+    "createdBy": "system",
+    "steps": [
+      "Add rice, dal, water, and salt to Instant Pot.",
+      "Pressure cook on High for 12 minutes."
+    ]
+  },
+  {
+    "id": "instant-pot-mashed-potatoes",
+    "title": "Instant Pot Mashed Potatoes",
+    "appliance": "instant_pot",
+    "category": [
+      "instant_pot"
+    ],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Potatoes – 4 peeled",
+      "Water – 1 cup",
+      "Salt – to taste",
+      "Butter – 2 tbsp",
+      "Milk – ¼ cup"
+    ],
+    "steps": [
+      "Add potatoes, water, and salt to Instant Pot.",
+      "Pressure cook on High for 8 minutes.",
+      "Mash with butter and milk.",
+      "Serve warm."
+    ],
+    "status": "published",
+    "createdBy": "system"
+  },
+  {
+    "id": "instant-pot-quinoa",
+    "title": "Instant Pot Quinoa",
+    "appliance": "instant_pot",
+    "category": [
+      "instant_pot"
+    ],
+    "diet": "vegan",
+    "ingredients": [
+      "Quinoa – 1 cup",
+      "Water – 1¼ cups",
+      "Salt – to taste"
+    ],
+    "steps": [
+      "Rinse quinoa thoroughly.",
+      "Add quinoa, water, and salt to Instant Pot.",
+      "Pressure cook on High for 1 minute.",
+      "Rest 10 minutes and fluff."
+    ],
+    "status": "published",
+    "createdBy": "system"
+  },
+  {
+    "id": "instant-pot-rajma",
+    "title": "Instant Pot Rajma",
+    "appliance": "instant_pot",
+    "category": [
+      "instant_pot",
+      "indian"
+    ],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Kidney beans – 1 cup soaked",
+      "Water – 3 cups",
+      "Salt – to taste",
+      "Garam masala – ½ tsp"
+    ],
+    "status": "published",
+    "createdBy": "system",
+    "steps": [
+      {
+        "type": "technique",
+        "techniqueId": "NI-HERITAGE-FINISH",
+        "optional": true
+      },
+      "Add beans, water, salt, and garam masala to Instant Pot.",
+      "Pressure cook on High for 25 minutes."
+    ]
+  },
+  {
+    "id": "instant-pot-rice",
+    "title": "Instant Pot Rice",
+    "appliance": "instant_pot",
+    "category": [
+      "instant_pot"
+    ],
+    "diet": "vegan",
+    "ingredients": [
+      "Basmati rice – 1 cup",
+      "Water – 1¼ cups",
+      "Salt – to taste"
+    ],
+    "steps": [
+      "Rinse rice until water runs clear.",
+      "Add rice, water, and salt to Instant Pot.",
+      "Pressure cook on High for 4 minutes.",
+      "Rest 5 minutes and fluff."
+    ],
+    "status": "published",
+    "createdBy": "system"
+  },
+  {
+    "id": "instant-pot-vegetable-pulao",
+    "title": "Instant Pot Vegetable Pulao",
+    "appliance": "instant_pot",
+    "category": [
+      "instant_pot",
+      "indian"
+    ],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Basmati rice – 1 cup",
+      "Mixed vegetables – 1 cup",
+      "Water – 1¼ cups",
+      "Salt – to taste"
+    ],
+    "status": "published",
+    "createdBy": "system",
+    "steps": [
+      {
+        "type": "technique",
+        "techniqueId": "ROYAL-BIRYANI-AROMA",
+        "optional": true
+      },
+      "Add rice, vegetables, water, and salt to Instant Pot.",
+      "Pressure cook on High for 5 minutes.",
+      "Stir gently and serve."
+    ]
+  },
+  {
+    "id": "lemon_rice",
+    "dietary": [
+      "Vegetarian"
+    ],
+    "purpose": [
+      "Quick Meals"
+    ],
+    "methods": [
+      "Stovetop"
+    ],
+    "learning": [
+      "Beginner Friendly"
+    ],
+    "title": "Lemon Rice",
+    "status": "draft",
+    "ingredients": [
+      "Oil – 2 tbsp",
+      "Peanuts or cashew halves – 1/2 cup",
+      "Mustard seeds – 1 tsp",
+      "Urad dal – 1 tbsp",
+      "Chana dal – 1 tbsp",
+      "Dried red chilies – 2",
+      "Green chili – 1 (slit)",
+      "Ginger – 2-inch piece (finely chopped)",
+      "Curry leaves – a few",
+      "Turmeric – 1/2 tsp",
+      "Hing / Asafoetida – a pinch",
+      "Salt – to taste (about 2 tsp)",
+      "Cooked rice – 4 to 5 cups",
+      "Lemon juice – from 2 medium limes (about 3 tbsp)"
+    ],
+    "steps": [
+      {
+        "type": "technique",
+        "techniqueId": "SI-RICE-TEMPERING",
+        "optional": true
+      },
+      "Heat oil in a pan and roast peanuts, mustard seeds, urad dal, chana dal, and dried red chilies until golden.",
+      "Add green chili, ginger, and curry leaves and sauté briefly.",
+      "Turn off heat and add turmeric, hing, and salt."
+    ]
+  },
+  {
+    "id": "mushroom_kurma",
+    "dietary": [
+      "Vegetarian"
+    ],
+    "purpose": [
+      "Everyday Cooking"
+    ],
+    "methods": [
+      "Stovetop"
+    ],
+    "ingredients": [
+      "Oil – 1 to 2 tbsp",
+      "Mustard seeds – 1/2 tsp",
+      "Cumin seeds – 1/2 tsp",
+      "Curry leaves chopped (optional) – ~6",
+      "Onion (medium, chopped) – 1",
+      "Green chilies (slit, optional) – 2",
+      "Mushrooms (washed, cut into 1/2 inch pieces) – 12 oz",
+      "Ginger garlic paste – 2 tsp",
+      "Red chili powder – 1 to 2 tsp (adjust to your spice level)",
+      "Salt – 1/2 to 1 tsp",
+      "Yogurt – 4 tbsp",
+      "Garam masala – 1 tsp",
+      "Cilantro (optional, for garnish)"
+    ],
+    "learning": [
+      "Beginner Friendly"
+    ],
+    "title": "Mushroom Kurma / Curry",
+    "steps": [
+      "Heat oil in a pan. Add mustard & cumin seeds, and let them splutter.",
+      "Add curry leaves, onions and green chilies and sauté until onions turn golden.",
+      "Add ginger garlic paste and cook for 1 minute.",
+      "Add mushrooms, mix well, cover, and cook for 5 to 6 minutes until most moisture evaporates.",
+      "Add chili powder, salt, and yogurt and cook for 2 to 3 minutes.",
+      "Add garam masala, mix, and turn off heat.",
+      "Garnish with cilantro if using and serve hot."
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "paneer-bites",
+    "title": "Air Fryer – Paneer Bites",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Paneer – 200 g cubes",
+      "Oil – 1 tbsp",
+      "Chili powder – ½ tsp",
+      "Turmeric – ¼ tsp",
+      "Salt – to taste"
+    ],
+    "steps": [
+      "Toss paneer with oil and spices.",
+      "Place in air fryer basket.",
+      "Air fry at 380°F for 10 minutes.",
+      "Serve hot."
+    ],
+    "status": "published",
+    "createdBy": "system"
+  },
+  {
+    "id": "roasted-broccoli",
+    "title": "Roasted Broccoli",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Broccoli florets – 3 cups",
+      "Olive oil – 1 tbsp",
+      "Salt – to taste",
+      "Garlic powder – ½ tsp",
+      "Lemon juice – 1 tsp"
+    ],
+    "steps": [
+      "Toss broccoli with oil, salt, and garlic powder.",
+      "Air fry at 390°F for 8 minutes.",
+      "Drizzle with lemon juice.",
+      "Serve warm."
+    ],
+    "status": "published",
+    "createdBy": "system"
+  },
+  {
+    "id": "spiced-chickpeas",
+    "title": "Spiced Chickpeas",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "vegan",
+    "ingredients": [
+      "Cooked chickpeas – 1½ cups",
+      "Oil – 1 tbsp",
+      "Cumin powder – ½ tsp",
+      "Paprika – ½ tsp",
+      "Salt – to taste"
+    ],
+    "steps": [
+      "Dry chickpeas thoroughly.",
+      "Toss with oil and spices.",
+      "Air fry at 390°F for 12 minutes.",
+      "Cool slightly before serving."
+    ],
+    "status": "published",
+    "createdBy": "system"
+  },
+  {
+    "id": "spiced-paneer-cubes",
+    "title": "Air Fryer – Spiced Paneer Cubes",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Paneer – 200 g cubes",
+      "Oil – 1 tbsp",
+      "Garam masala – ½ tsp",
+      "Salt – to taste",
+      "Pepper – ¼ tsp"
+    ],
+    "steps": [
+      "Toss paneer with oil and spices.",
+      "Arrange in air fryer basket.",
+      "Air fry at 380°F for 10 minutes.",
+      "Serve hot."
+    ],
+    "status": "published",
+    "createdBy": "system"
+  },
+  {
+    "id": "spinach_dal",
+    "dietary": [
+      "Vegetarian"
+    ],
+    "purpose": [
+      "Everyday Cooking",
+      "Healthy"
+    ],
+    "methods": [
+      "Instant Pot"
+    ],
+    "ingredients": [
+      "Moong dal or Toor dal – 1 cup",
+      "Spinach (fresh or frozen) – 1 lb",
+      "Onion (large, chopped) – 1",
+      "Tamarind (small lime-sized) OR Lime juice – 1 tbsp",
+      "Water – 1 cup",
+      "Salt – 3/4 to 1 tsp",
+      "Red chili powder – 1/2 tsp OR Green chilies (slit) – 3 (medium spice)",
+      "Ghee – 1 tbsp",
+      "Mustard seeds – 1/4 tsp",
+      "Cumin seeds – 1/4 tsp",
+      "Garlic (optional, sliced) – 2 to 3 cloves",
+      "Curry leaves (optional) – 8 to 10",
+      "Hing / Asafoetida (optional) – a pinch"
+    ],
+    "learning": [
+      "Beginner Friendly",
+      "Instant Pot Basics"
+    ],
+    "title": "Spinach Dal (Instant Pot)",
+    "status": "draft",
+    "steps": [
+      {
+        "type": "technique",
+        "techniqueId": "NI-HERITAGE-FINISH",
+        "title": "North Indian Heritage Finish",
+        "optional": true
+      },
+      "Wash the dal and add the first 4 ingredients with water to the Instant Pot. Mix well.",
+      "Close the lid and pressure cook on manual high pressure for 3 minutes.",
+      "Let pressure release naturally, then add salt and chili powder or green chilies on low sauté.",
+      "If using lime instead of tamarind, add lime juice now and mix.",
+      "Sauté for 2 minutes and turn off."
+    ]
+  },
+  {
+    "id": "spinach_tomato_curry",
+    "dietary": [
+      "Vegetarian"
+    ],
+    "purpose": [
+      "Main Dish",
+      "Side Dish"
+    ],
+    "methods": [
+      "Stovetop"
+    ],
+    "ingredients": [
+      "1 tablespoon oil",
+      "1/2 teaspoon mustard seeds",
+      "1/2 teaspoon cumin seeds",
+      "6 to 8 cloves garlic, chopped",
+      "2 green chilies, chopped (optional)",
+      "2 medium onions, chopped",
+      "3 large tomatoes, cut into pieces",
+      "Salt to taste",
+      "Red chili powder to taste",
+      "1 box fresh spinach"
+    ],
+    "learning": [
+      "Beginner Friendly"
+    ],
+    "title": "Spinach Tomato Curry",
+    "steps": [
+      "Heat oil in a pan, & add mustard seeds, cumin seeds, and chopped garlic. Sauté until fragrant.",
+      "Add green chilies if using,  & chopped onions. Cook until the onions turn light brown.",
+      "Add tomatoes, salt, and red chili powder. Cook covered for six to seven minutes on medium until the tomatoes soften.",
+      "Add spinach and cook for five to six minutes, until the curry reaches the desired consistency."
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "stuffed-bell-peppers",
+    "title": "Stuffed Bell Peppers",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Bell peppers – 2 halved",
+      "Cooked rice – 1 cup",
+      "Salt – to taste",
+      "Oil – 1 tsp",
+      "Cheese – ¼ cup"
+    ],
+    "steps": [
+      "Mix rice with salt and oil.",
+      "Stuff mixture into peppers.",
+      "Top with cheese.",
+      "Air fry at 375°F for 10 minutes."
+    ],
+    "status": "published",
+    "createdBy": "system"
+  },
+  {
+    "id": "sweet-potato-fries",
+    "title": "Sweet Potato Fries",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "vegan",
+    "ingredients": [
+      "Sweet potatoes – 2",
+      "Oil – 1 tbsp",
+      "Salt – to taste",
+      "Paprika – ½ tsp"
+    ],
+    "status": "published",
+    "createdBy": "system",
+    "steps": [
+      "Cut sweet potatoes into sticks.",
+      "Air fry at 400°F for 14 minutes.",
+      "Serve warm."
+    ]
+  },
+  {
+    "id": "tofu_bell_pepper_scramble",
+    "recipe": {
+      "dietary": [
+        "Vegetarian"
+      ],
+      "purpose": [
+        "Main Dish",
+        "Side Dish"
+      ],
+      "methods": [
+        "Stovetop"
+      ],
+      "learning": [
+        "Beginner Friendly"
+      ],
+      "title": "Tofu Bell Pepper Scramble",
+      "steps": [
+        "Drain excess water from the tofu by pressing it between two plates with weights for ten minutes or squeeze and drain.",
+        "Heat oil in a sauté pan. Add mustard seeds and cumin seeds and sauté until they splutter.",
+        "Add chopped onion and sauté on medium high until golden brown, about three minutes.",
+        "Add ginger and garlic if using and sauté for one minute.",
+        "Add chopped bell peppers and sauté for about three minutes.",
+        "Add crumbled tofu and sauté for three to four minutes on medium heat until moist but not watery.",
+        "Add salt, red chili powder, and garam masala if using. Mix well and adjust seasoning to taste.",
+        "Turn off the stove and garnish with chopped cilantro."
+      ],
+      "status": "draft",
+      "ingredients": [
+        "14 ounces extra firm tofu",
+        "1 medium onion, chopped",
+        "2 green bell peppers, chopped",
+        "1/2 inch ginger grated or 1/2 tablespoon ginger paste",
+        "4 cloves garlic, chopped (optional)",
+        "2 tablespoons oil",
+        "1/2 teaspoon mustard seeds",
+        "1/2 teaspoon cumin seeds",
+        "1 tablespoon garam masala (optional)",
+        "1 teaspoon salt, or to taste",
+        "1/2 tablespoon red chili powder",
+        "Cilantro, chopped for garnish"
+      ]
+    },
+    "Title": "Tofu Bell Peppers Scramble",
+    "dietary": [
+      "Vegetarian"
+    ],
+    "purpose": [
+      "Main Dish",
+      "Side Dish"
+    ],
+    "methods": [
+      "Stovetop"
+    ],
+    "ingredients": [
+      "14 ounces extra firm tofu",
+      "1 medium onion, chopped",
+      "2 green bell peppers, chopped",
+      "1/2 inch ginger or 1/2 tablespoon ginger paste",
+      "4 cloves garlic, chopped (optional)",
+      "2 tablespoons oil",
+      "1/2 teaspoon mustard seeds",
+      "1/2 teaspoon cumin seeds",
+      "1 tablespoon garam masala (optional)",
+      "1 teaspoon salt, or to taste",
+      "1/2 tablespoon red chili powder",
+      "Cilantro, chopped for garnish"
+    ],
+    "learning": [
+      "Beginner Friendly"
+    ],
+    "title": "Tofu Bell Pepper Scramble",
+    "status": "draft",
+    "steps": [
+      "Drain excess water from the tofu by pressing it between two plates with weights for ten minutes or squeeze and drain.",
+      "Heat oil in a sauté pan. Add mustard seeds and cumin seeds and sauté until they splutter.",
+      "Add chopped onion and sauté on medium high until golden brown, about three minutes.",
+      "Add ginger and garlic if using and sauté for one minute.",
+      "Add chopped bell peppers and sauté for about three minutes.",
+      "Add crumbled tofu and sauté for three to four minutes on medium heat until moist but not watery.",
+      "Turn off the stove and garnish with chopped cilantro."
+    ]
+  },
+  {
+    "id": "upma_cream of wheat porridge",
+    "dietary": [
+      "Vegetarian"
+    ],
+    "purpose": [
+      "Breakfast"
+    ],
+    "methods": [
+      "Stovetop"
+    ],
+    "ingredients": [
+      "Ghee – 2 tbsp",
+      "Oil – 1 tbsp",
+      "Mustard seeds – 1 tbsp",
+      "Chana dal – 2 tbsp",
+      "Urad dal – 2 tbsp",
+      "Cashews – 15",
+      "Ginger – 1-inch piece (finely chopped)",
+      "Red onion (medium) – 2 (chopped)",
+      "Green chilies – 3 to 4 (sliced)",
+      "Curry leaves – 15 to 20",
+      "Sooji / Rava – 1 cup",
+      "Water – 2 3/4 cups",
+      "Salt – to taste",
+      "Cilantro – 1/2 bunch (chopped, for garnish)"
+    ],
+    "learning": [
+      "Beginner Friendly"
+    ],
+    "title": "Upma (Cream of Wheat Porridge)",
+    "status": "draft",
+    "steps": [
+      {
+        "type": "technique",
+        "techniqueId": "SI-RICE-TEMPERING",
+        "optional": true
+      },
+      "Heat ghee and oil and roast mustard seeds, chana dal, urad dal, and cashews until lightly golden.",
+      "Add ginger, onions, green chilies, and curry leaves and sauté until onions turn translucent.",
+      "Add water and salt and bring to a boil.",
+      "Lower heat and slowly add sooji while stirring continuously.",
+      "Cover and simmer for 5 minutes until soft.",
+      "Garnish with cilantro and serve hot."
+    ]
+  },
+  {
+    "id": "zucchini-coins",
+    "title": "Zucchini Coins",
+    "appliance": "air_fryer",
+    "category": [
+      "air_fryer"
+    ],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Zucchini – 2 sliced",
+      "Oil – 1 tbsp",
+      "Salt – to taste"
+    ],
+    "status": "published",
+    "createdBy": "system",
+    "steps": [
+      "Arrange in basket.",
+      "Air fry at 380°F for 8 minutes.",
+      "Serve immediately."
+    ]
+  }

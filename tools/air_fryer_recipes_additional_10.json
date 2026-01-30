@@ -1,0 +1,188 @@
+[
+  {
+    "title": "Air Fried Mushrooms",
+    "appliance": "air_fryer",
+    "category": ["air_fryer"],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Button mushrooms – 3 cups",
+      "Olive oil – 1 tbsp",
+      "Salt – to taste",
+      "Black pepper – ¼ tsp",
+      "Garlic powder – ½ tsp"
+    ],
+    "steps": [
+      "Clean and halve mushrooms.",
+      "Toss with oil and seasonings.",
+      "Air fry at 390°F for 10 minutes.",
+      "Shake once and serve."
+    ]
+  },
+  {
+    "title": "Crispy Okra Fries",
+    "appliance": "air_fryer",
+    "category": ["air_fryer"],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Okra – 250 g sliced",
+      "Oil – 1 tbsp",
+      "Cornstarch – 1 tsp",
+      "Salt – to taste",
+      "Chili powder – ½ tsp"
+    ],
+    "steps": [
+      "Dry okra thoroughly.",
+      "Toss with oil, cornstarch, and spices.",
+      "Air fry at 400°F for 12 minutes.",
+      "Shake once and serve."
+    ]
+  },
+  {
+    "title": "Spiced Paneer Cubes",
+    "appliance": "air_fryer",
+    "category": ["air_fryer"],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Paneer – 200 g cubes",
+      "Oil – 1 tbsp",
+      "Garam masala – ½ tsp",
+      "Salt – to taste",
+      "Pepper – ¼ tsp"
+    ],
+    "steps": [
+      "Toss paneer with oil and spices.",
+      "Arrange in air fryer basket.",
+      "Air fry at 380°F for 10 minutes.",
+      "Serve hot."
+    ]
+  },
+  {
+    "title": "Air Fried Baby Carrots",
+    "appliance": "air_fryer",
+    "category": ["air_fryer"],
+    "diet": "vegan",
+    "ingredients": [
+      "Baby carrots – 2 cups",
+      "Olive oil – 1 tbsp",
+      "Salt – to taste",
+      "Honey or maple syrup – 1 tsp"
+    ],
+    "steps": [
+      "Toss carrots with oil and seasoning.",
+      "Air fry at 390°F for 12 minutes.",
+      "Drizzle honey or syrup.",
+      "Serve warm."
+    ]
+  },
+  {
+    "title": "Crispy Halloumi Strips",
+    "appliance": "air_fryer",
+    "category": ["air_fryer"],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Halloumi – 200 g sliced",
+      "Olive oil – 1 tsp",
+      "Black pepper – ¼ tsp",
+      "Paprika – ½ tsp"
+    ],
+    "steps": [
+      "Slice halloumi into strips.",
+      "Toss with oil and spices.",
+      "Air fry at 390°F for 8 minutes.",
+      "Serve immediately."
+    ]
+  },
+  {
+    "title": "Air Fried Salmon Bites",
+    "appliance": "air_fryer",
+    "category": ["air_fryer"],
+    "diet": "non_vegetarian",
+    "ingredients": [
+      "Salmon – 1 lb cubes",
+      "Olive oil – 1 tbsp",
+      "Salt – to taste",
+      "Paprika – ½ tsp",
+      "Lemon juice – 1 tsp"
+    ],
+    "steps": [
+      "Toss salmon with oil and spices.",
+      "Arrange in basket.",
+      "Air fry at 390°F for 9 minutes.",
+      "Finish with lemon juice."
+    ]
+  },
+  {
+    "title": "Crispy Brussels Sprouts",
+    "appliance": "air_fryer",
+    "category": ["air_fryer"],
+    "diet": "vegan",
+    "ingredients": [
+      "Brussels sprouts – 3 cups halved",
+      "Olive oil – 1 tbsp",
+      "Salt – to taste",
+      "Garlic powder – ½ tsp"
+    ],
+    "steps": [
+      "Toss sprouts with oil and seasoning.",
+      "Air fry at 390°F for 14 minutes.",
+      "Shake once.",
+      "Serve hot."
+    ]
+  },
+  {
+    "title": "Air Fried Shrimp",
+    "appliance": "air_fryer",
+    "category": ["air_fryer"],
+    "diet": "non_vegetarian",
+    "ingredients": [
+      "Shrimp – 1 lb peeled",
+      "Olive oil – 1 tbsp",
+      "Salt – to taste",
+      "Chili powder – ½ tsp",
+      "Garlic powder – ½ tsp"
+    ],
+    "steps": [
+      "Toss shrimp with oil and spices.",
+      "Arrange in basket.",
+      "Air fry at 380°F for 8 minutes.",
+      "Serve immediately."
+    ]
+  },
+  {
+    "title": "Air Fried Corn Ribs",
+    "appliance": "air_fryer",
+    "category": ["air_fryer"],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Corn on the cob – 2 quartered",
+      "Olive oil – 1 tbsp",
+      "Salt – to taste",
+      "Paprika – ½ tsp"
+    ],
+    "steps": [
+      "Brush corn with oil and seasoning.",
+      "Place carefully in basket.",
+      "Air fry at 400°F for 12 minutes.",
+      "Serve warm."
+    ]
+  },
+  {
+    "title": "Air Fried Chicken Tenders",
+    "appliance": "air_fryer",
+    "category": ["air_fryer"],
+    "diet": "non_vegetarian",
+    "ingredients": [
+      "Chicken tenders – 1 lb",
+      "Olive oil – 1 tbsp",
+      "Salt – to taste",
+      "Paprika – ½ tsp",
+      "Garlic powder – ½ tsp"
+    ],
+    "steps": [
+      "Toss chicken with oil and spices.",
+      "Arrange in air fryer basket.",
+      "Air fry at 380°F for 12 minutes.",
+      "Flip once and serve."
+    ]
+  }
+]

@@ -19,7 +19,9 @@ class HomeScreen extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => RecipeLibraryScreen(),
+                    builder: (_) => const RecipeLibraryScreen(
+ 		      familyId: 'jyothi_family',
+		   ),
                   ),
                 );
               },
@@ -45,7 +47,9 @@ class HomeScreen extends StatelessWidget {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (_) => RecipeLibraryScreen(),
+                            builder: (_) => const RecipeLibraryScreen(
+  			      familyId: 'jyothi_family',
+			   ),
                           ),
                         );
                       },

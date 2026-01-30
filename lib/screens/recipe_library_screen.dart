@@ -1,157 +1,193 @@
-import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-
+import 'package:flutter/material.dart';
 import '../models/recipe.dart';
 import 'recipe_preview_screen.dart';
 
-
 class RecipeLibraryScreen extends StatefulWidget {
-  const RecipeLibraryScreen({super.key});
+  final String familyId;
+
+  const RecipeLibraryScreen({
+    super.key,
+    required this.familyId,
+  });
 
   @override
   State<RecipeLibraryScreen> createState() => _RecipeLibraryScreenState();
 }
 
 class _RecipeLibraryScreenState extends State<RecipeLibraryScreen> {
-  final TextEditingController _searchController = TextEditingController();
-
-  Stream<List<Recipe>> _recipeStream() {
-    return FirebaseFirestore.instance
-        .collection('families')
-        .doc('jyothi_family')
-        .collection('recipes')
-        .snapshots()
-        .map(
-          (snapshot) =>
-              snapshot.docs.map((d) => Recipe.fromFirestore(d)).toList(),
-        );
-  }
+  String searchQuery = '';
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    final recipesRef = FirebaseFirestore.instance
+        .collection('families')
+        .doc(widget.familyId)
+        .collection('recipes');
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Recipe Library')),
-      body: Column(
-        children: [
-          _buildSearchBar(),
-          Expanded(
-            child: StreamBuilder<List<Recipe>>(
-              stream: _recipeStream(),
-              builder: (context, snapshot) {
-                if (!snapshot.hasData) {
-                  return const Center(
-                    child: Text(
-                      'Loading recipes…',
-                      style: TextStyle(color: Colors.black54),
-                    ),
-                  );
-                }
-
-                final query = _searchController.text.toLowerCase();
-                final recipes = snapshot.data!
-                    .where((r) => r.title.toLowerCase().contains(query))
-                    .toList();
-
-                if (recipes.isEmpty) {
-                  return const Center(
-                    child: Text(
-                      'No recipes found',
-                      style: TextStyle(color: Colors.black54),
-                    ),
-                  );
-                }
-
-                return _buildGrid(context, recipes);
-              },
+      appBar: AppBar(
+        title: const Text('Recipes'),
+      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            // Search
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+              child: TextField(
+                decoration: InputDecoration(
+                  hintText: 'Search recipes',
+                  prefixIcon: const Icon(Icons.search),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  isDense: true,
+                ),
+                onChanged: (v) => setState(() {
+                  searchQuery = v.toLowerCase();
+                }),
+              ),
             ),
+
+            Expanded(
+              child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+                stream: recipesRef.orderBy('title').snapshots(),
+                builder: (context, snap) {
+                  if (!snap.hasData) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+
+                  final allRecipes = snap.data!.docs
+                      .map((d) => Recipe.fromFirestore(d))
+                      .where((r) =>
+                          r.title.toLowerCase().contains(searchQuery))
+                      .toList();
+
+                  final quickPicks = allRecipes.take(6).toList();
+                  final vegRecipes = allRecipes
+                      .where((r) => r.diet == 'vegetarian')
+                      .toList();
+                  final nonVegRecipes = allRecipes
+                      .where((r) => r.diet == 'non_veg')
+                      .toList();
+
+                  return ListView(
+                    padding: const EdgeInsets.only(bottom: 24),
+                    children: [
+                      _section(
+                        title: '⭐ Quick Picks',
+                        recipes: quickPicks,
+                        theme: theme,
+                      ),
+                      _section(
+                        title: '🥦 Veg',
+                        recipes: vegRecipes,
+                        theme: theme,
+                      ),
+                      _section(
+                        title: '🍗 Non-Veg',
+                        recipes: nonVegRecipes,
+                        theme: theme,
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _section({
+    required String title,
+    required List<Recipe> recipes,
+    required ThemeData theme,
+  }) {
+    if (recipes.isEmpty) return const SizedBox.shrink();
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 10),
+
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: recipes.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              childAspectRatio: 1.18,
+            ),
+            itemBuilder: (context, i) {
+              return _recipeCard(recipes[i], theme);
+            },
           ),
         ],
       ),
     );
   }
 
-  /// =====================
-  /// SEARCH BAR (LIGHT)
-  /// =====================
-  Widget _buildSearchBar() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
-      child: TextField(
-        controller: _searchController,
-        decoration: InputDecoration(
-          hintText: 'Search recipes',
-          prefixIcon: const Icon(Icons.search),
-          filled: true,
-          fillColor: Colors.grey.shade100,
-          contentPadding: const EdgeInsets.symmetric(vertical: 10),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(16),
-            borderSide: BorderSide.none,
-          ),
-        ),
-        onChanged: (_) => setState(() {}),
-      ),
-    );
-  }
-
-  /// =====================
-  /// GRID — SMALLER + BRIGHTER
-  /// =====================
-  Widget _buildGrid(BuildContext context, List<Recipe> recipes) {
-    final width = MediaQuery.of(context).size.width;
-    final crossAxisCount = width < 360 ? 2 : 3;
-
-    return GridView.builder(
-      padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: crossAxisCount,
-        mainAxisSpacing: 8,
-        crossAxisSpacing: 8,
-        childAspectRatio: 1.35, // 🔽 smaller, more tiles
-      ),
-      itemCount: recipes.length,
-      itemBuilder: (context, index) {
-        final recipe = recipes[index];
-
-        return InkWell(
-          borderRadius: BorderRadius.circular(12),
-          splashColor: Colors.orange.withOpacity(0.15),
-          highlightColor: Colors.orange.withOpacity(0.08),
-          onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => RecipePreviewScreen(recipe: recipe),
-              ),
-            );
-          },
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.orange.shade50, // 🌤 brighter
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: Colors.orange.shade100,
-                width: 1,
-              ),
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-            child: Center(
-              child: Text(
-                recipe.title,
-                textAlign: TextAlign.center,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 12.5, // 🔽 smaller text
-                  fontWeight: FontWeight.w600,
-                  color: Colors.black87,
-                  height: 1.2,
-                ),
-              ),
-            ),
+  Widget _recipeCard(Recipe recipe, ThemeData theme) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => RecipePreviewScreen(recipe: recipe),
           ),
         );
       },
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 10), // 🔽 reduced
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Colors.black12),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Title
+            Text(
+              recipe.title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+                height: 1.15, // 🔽 tighter
+              ),
+            ),
+
+            const Spacer(),
+
+            // Appliance label
+            Text(
+              recipe.appliance.replaceAll('_', ' '),
+              style: theme.textTheme.bodySmall?.copyWith(
+                fontSize: 11,
+                color: Colors.black45,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

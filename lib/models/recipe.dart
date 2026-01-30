@@ -6,21 +6,50 @@ class Recipe {
   final List<String> ingredients;
   final List<String> steps;
 
+  /// stovetop | instant_pot | air_fryer
+  final String appliance;
+
+  /// vegetarian | non_veg
+  final String diet;
+
+  /// e.g. ['indian']
+  final List<String> category;
+
+  /// Optional reference to a Flavor Boost / Technique
+  /// Stored as document ID under:
+  /// families/{familyId}/techniques/{techniqueId}
+  final String? techniqueId;
+
   Recipe({
     required this.id,
     required this.title,
     required this.ingredients,
     required this.steps,
+    required this.appliance,
+    required this.diet,
+    required this.category,
+    this.techniqueId,
   });
 
-  factory Recipe.fromFirestore(DocumentSnapshot doc) {
-    final data = doc.data() as Map<String, dynamic>;
+  // ==========================
+  // Firestore → Recipe
+  // ==========================
+  factory Recipe.fromFirestore(
+    QueryDocumentSnapshot<Map<String, dynamic>> doc,
+  ) {
+    final data = doc.data();
 
-    List<String> _normalize(dynamic value) {
+    List<String> normalizeList(dynamic value) {
       if (value == null) return [];
+
       if (value is List) {
-        return value.map((e) => e.toString()).toList();
+        return value
+            .whereType<String>()
+            .map((e) => e.trim())
+            .where((e) => e.isNotEmpty)
+            .toList();
       }
+
       if (value is String) {
         return value
             .split(RegExp(r'\n|,'))
@@ -28,14 +57,30 @@ class Recipe {
             .where((e) => e.isNotEmpty)
             .toList();
       }
+
       return [];
+    }
+
+    String normalizeDiet(dynamic value) {
+      if (value == null) return 'vegetarian';
+
+      final v = value.toString().toLowerCase().trim();
+
+      if (v == 'non-veg' || v == 'non_veg') return 'non_veg';
+      return 'vegetarian';
     }
 
     return Recipe(
       id: doc.id,
       title: data['title'] ?? 'Untitled Recipe',
-      ingredients: _normalize(data['ingredients']),
-      steps: _normalize(data['steps']),
+      ingredients: normalizeList(data['ingredients']),
+      steps: normalizeList(data['steps']),
+      appliance: data['appliance'] ?? 'stovetop',
+      diet: normalizeDiet(data['diet']),
+      category: (data['category'] is List)
+          ? List<String>.from(data['category'])
+          : [],
+      techniqueId: data['techniqueId'],
     );
   }
 }

@@ -1,0 +1,178 @@
+[
+  {
+    "title": "Instant Pot Dal",
+    "appliance": "instant_pot",
+    "category": ["instant_pot", "indian"],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Toor dal – 1 cup",
+      "Water – 3 cups",
+      "Salt – to taste",
+      "Turmeric – ¼ tsp",
+      "Quick Seasoning (QS-01)"
+    ],
+    "steps": [
+      "Prepare Quick Seasoning (QS-01).",
+      "Add dal, water, salt, and turmeric to Instant Pot.",
+      "Pressure cook on High for 10 minutes.",
+      "Stir in seasoning and serve."
+    ],
+    "references": ["QS-01"]
+  },
+  {
+    "title": "Instant Pot Khichdi",
+    "appliance": "instant_pot",
+    "category": ["instant_pot", "indian"],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Rice – ½ cup",
+      "Moong dal – ½ cup",
+      "Water – 3 cups",
+      "Salt – to taste",
+      "Quick Seasoning (QS-01)"
+    ],
+    "steps": [
+      "Prepare Quick Seasoning (QS-01).",
+      "Add rice, dal, water, and salt to Instant Pot.",
+      "Pressure cook on High for 12 minutes.",
+      "Stir in seasoning and serve warm."
+    ],
+    "references": ["QS-01"]
+  },
+  {
+    "title": "Instant Pot Lemon Rice",
+    "appliance": "instant_pot",
+    "category": ["instant_pot", "indian"],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Rice – 1 cup",
+      "Water – 1¼ cups",
+      "Salt – to taste",
+      "Lemon juice – 2 tbsp",
+      "Quick Seasoning (QS-01)"
+    ],
+    "steps": [
+      "Cook rice in Instant Pot on High for 4 minutes.",
+      "Prepare Quick Seasoning (QS-01).",
+      "Stir seasoning and lemon juice into rice.",
+      "Mix gently and serve."
+    ],
+    "references": ["QS-01"]
+  },
+  {
+    "title": "Instant Pot Rajma",
+    "appliance": "instant_pot",
+    "category": ["instant_pot", "indian"],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Kidney beans – 1 cup soaked",
+      "Water – 3 cups",
+      "Salt – to taste",
+      "Garam masala – ½ tsp",
+      "Quick Seasoning (QS-01)"
+    ],
+    "steps": [
+      "Prepare Quick Seasoning (QS-01).",
+      "Add beans, water, salt, and garam masala to Instant Pot.",
+      "Pressure cook on High for 25 minutes.",
+      "Stir in seasoning and rest before serving."
+    ],
+    "references": ["QS-01"]
+  },
+  {
+    "title": "Instant Pot Chickpea Curry",
+    "appliance": "instant_pot",
+    "category": ["instant_pot", "indian"],
+    "diet": "vegan",
+    "ingredients": [
+      "Cooked chickpeas – 2 cups",
+      "Water – 1 cup",
+      "Curry powder – 1 tsp",
+      "Salt – to taste",
+      "Quick Seasoning (QS-01)"
+    ],
+    "steps": [
+      "Prepare Quick Seasoning (QS-01).",
+      "Add chickpeas, water, curry powder, and salt to Instant Pot.",
+      "Pressure cook on High for 6 minutes.",
+      "Stir in seasoning and serve."
+    ],
+    "references": ["QS-01"]
+  },
+  {
+    "title": "Instant Pot Vegetable Pulao",
+    "appliance": "instant_pot",
+    "category": ["instant_pot", "indian"],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Basmati rice – 1 cup",
+      "Mixed vegetables – 1 cup",
+      "Water – 1¼ cups",
+      "Salt – to taste",
+      "Quick Seasoning (QS-01)"
+    ],
+    "steps": [
+      "Prepare Quick Seasoning (QS-01).",
+      "Add rice, vegetables, water, and salt to Instant Pot.",
+      "Pressure cook on High for 5 minutes.",
+      "Stir gently and serve."
+    ],
+    "references": ["QS-01"]
+  },
+
+  
+
+  {
+    "title": "Instant Pot Rice",
+    "appliance": "instant_pot",
+    "category": ["instant_pot"],
+    "diet": "vegan",
+    "ingredients": [
+      "Basmati rice – 1 cup",
+      "Water – 1¼ cups",
+      "Salt – to taste"
+    ],
+    "steps": [
+      "Rinse rice until water runs clear.",
+      "Add rice, water, and salt to Instant Pot.",
+      "Pressure cook on High for 4 minutes.",
+      "Rest 5 minutes and fluff."
+    ]
+  },
+  {
+    "title": "Instant Pot Quinoa",
+    "appliance": "instant_pot",
+    "category": ["instant_pot"],
+    "diet": "vegan",
+    "ingredients": [
+      "Quinoa – 1 cup",
+      "Water – 1¼ cups",
+      "Salt – to taste"
+    ],
+    "steps": [
+      "Rinse quinoa thoroughly.",
+      "Add quinoa, water, and salt to Instant Pot.",
+      "Pressure cook on High for 1 minute.",
+      "Rest 10 minutes and fluff."
+    ]
+  },
+  {
+    "title": "Instant Pot Mashed Potatoes",
+    "appliance": "instant_pot",
+    "category": ["instant_pot"],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Potatoes – 4 peeled",
+      "Water – 1 cup",
+      "Salt – to taste",
+      "Butter – 2 tbsp",
+      "Milk – ¼ cup"
+    ],
+    "steps": [
+      "Add potatoes, water, and salt to Instant Pot.",
+      "Pressure cook on High for 8 minutes.",
+      "Mash with butter and milk.",
+      "Serve warm."
+    ]
+  }
+]

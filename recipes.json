@@ -1,0 +1,50 @@
+[
+{
+    "id": "instant-pot-rajma",
+    "title": "Instant Pot Rajma",
+    "appliance": "instant_pot",
+    "category": ["instant_pot", "indian"],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Kidney beans – 1 cup soaked",
+      "Water – 3 cups",
+      "Salt – to taste",
+      "Garam masala – ½ tsp"
+    ],
+    "technique": {
+      "id": "NI-HERITAGE-FINISH",
+      "title": "North Indian Heritage Finish"
+    },
+    "status": "published",
+    "createdBy": "system",
+    "steps": [
+      "Add beans, water, salt, and garam masala to Instant Pot.",
+      "Pressure cook on High for 25 minutes."
+    ]
+  },
+
+  {
+    "id": "instant-pot-vegetable-pulao",
+    "title": "Instant Pot Vegetable Pulao",
+    "appliance": "instant_pot",
+    "category": ["instant_pot", "indian"],
+    "diet": "vegetarian",
+    "ingredients": [
+      "Basmati rice – 1 cup",
+      "Mixed vegetables – 1 cup",
+      "Water – 1¼ cups",
+      "Salt – to taste"
+    ],
+    "technique": {
+      "id": "ROYAL-BIRYANI-AROMA",
+      "title": "Royal Biryani Aroma"
+    },
+    "status": "published",
+    "createdBy": "system",
+    "steps": [
+      "Add rice, vegetables, water, and salt to Instant Pot.",
+      "Pressure cook on High for 5 minutes.",
+      "Stir gently and serve."
+    ]
+  }
+]
