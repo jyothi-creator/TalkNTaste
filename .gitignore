@@ -47,5 +47,9 @@ app.*.map.json
 firebase
 firebase.exe
 firebase.cmd
-serviceAccountKey.json
+
+**/serviceAccountKey.json
+android/local.properties
+
+
 
