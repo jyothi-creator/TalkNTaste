@@ -6,7 +6,7 @@ class Recipe {
   final List<String> ingredients;
   final List<String> steps;
 
-  /// stovetop | instant_pot | air_fryer
+  /// stovetop | instant_pot | air_fryer | oven | no_cook | ...
   final String appliance;
 
   /// vegetarian | non_veg
@@ -70,17 +70,24 @@ class Recipe {
       return 'vegetarian';
     }
 
+    String normalizeAppliance(dynamic value) {
+      if (value == null) return 'NA';
+      final v = value.toString().trim();
+      if (v.isEmpty) return 'NA';
+      return v; // keep DB truth; UI formats display
+    }
+
     return Recipe(
       id: doc.id,
       title: data['title'] ?? 'Untitled Recipe',
       ingredients: normalizeList(data['ingredients']),
       steps: normalizeList(data['steps']),
-      appliance: data['appliance'] ?? 'stovetop',
+      appliance: normalizeAppliance(data['appliance']), // ✅ no stovetop fallback
       diet: normalizeDiet(data['diet']),
       category: (data['category'] is List)
           ? List<String>.from(data['category'])
           : [],
-      techniqueId: data['techniqueId'],
+      techniqueId: data['techniqueId'], // ✅ correct reference field
     );
   }
 }
