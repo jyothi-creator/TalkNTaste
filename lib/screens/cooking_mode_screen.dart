@@ -30,31 +30,27 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
   }
 
   Future<void> _initTtsAndSpeakIntro() async {
-    // Keep this lightweight; do not disrupt existing flow.
-    // If your app already configures voice/rate elsewhere, this will still work.
     try {
       await _tts.setSpeechRate(0.47);
       await _tts.setPitch(1.0);
 
       if (widget.recipe.techniqueId != null && !_spokenFlavorBoostLine) {
         _spokenFlavorBoostLine = true;
-        await _tts.speak("The Flavor Boost enhances the aroma significantly");
+        await _tts.speak(
+          "The Flavor Boost enhances the aroma significantly",
+        );
       }
-    } catch (_) {
-      // Intentionally ignore TTS setup errors to avoid breaking cooking flow.
-    }
+    } catch (_) {}
   }
 
   Future<void> _speakCurrentStep() async {
     try {
       final steps = widget.recipe.steps;
       if (steps.isEmpty) return;
-      final text = steps[_currentStepIndex];
+
       await _tts.stop();
-      await _tts.speak(text);
-    } catch (_) {
-      // ignore
-    }
+      await _tts.speak(steps[_currentStepIndex]);
+    } catch (_) {}
   }
 
   @override
@@ -67,7 +63,7 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
   Widget build(BuildContext context) {
     final steps = widget.recipe.steps;
     final totalSteps = steps.length;
-    final stepNumber = (_currentStepIndex + 1);
+    final stepNumber = _currentStepIndex + 1;
 
     return Scaffold(
       appBar: AppBar(
@@ -79,9 +75,7 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // =======================
-              // HEADER ROW: Step counter + Flavor Boost chip
-              // =======================
+              // HEADER
               Row(
                 children: [
                   Expanded(
@@ -95,7 +89,6 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
                       ),
                     ),
                   ),
-
                   if (widget.recipe.techniqueId != null)
                     TechniqueChip(
                       label: "Flavor Boost",
@@ -104,11 +97,9 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
                           context,
                           MaterialPageRoute(
                             builder: (_) => TechniqueDetailScreen(
-                               familyId: 'jyothi_family',
-			       techniqueId: widget.recipe.techniqueId!,
-			       recipeTitle: widget.recipe.title,
-			     
-			      
+                              familyId: 'jyothi_family',
+                              techniqueId: widget.recipe.techniqueId!,
+                              recipeTitle: widget.recipe.title,
                             ),
                           ),
                         );
@@ -119,9 +110,7 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
 
               const SizedBox(height: 12),
 
-              // =======================
-              // STEP BODY CARD
-              // =======================
+              // BODY
               if (totalSteps == 0)
                 const Expanded(
                   child: Center(
@@ -136,13 +125,15 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      // STEP CARD
                       Container(
                         width: double.infinity,
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: Colors.orangeAccent.shade100),
+                          border:
+                              Border.all(color: Colors.orangeAccent.shade100),
                         ),
                         child: Text(
                           steps[_currentStepIndex],
@@ -156,16 +147,15 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
 
                       const SizedBox(height: 12),
 
-                      // =======================
-                      // INGREDIENTS (COLLAPSIBLE) — premium + non-intrusive
-                      // =======================
+                      // INGREDIENTS (SAFE, SCROLLABLE)
                       Theme(
                         data: Theme.of(context).copyWith(
                           dividerColor: Colors.transparent,
                         ),
                         child: ExpansionTile(
                           tilePadding: EdgeInsets.zero,
-                          childrenPadding: const EdgeInsets.only(bottom: 8),
+                          childrenPadding:
+                              const EdgeInsets.only(bottom: 8),
                           title: const Text(
                             "Ingredients",
                             style: TextStyle(
@@ -174,39 +164,47 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
                             ),
                           ),
                           children: [
-                            if (widget.recipe.ingredients.isEmpty)
-                              const Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  "No ingredients found.",
-                                  style: TextStyle(fontSize: 13),
-                                ),
-                              )
-                            else
-                              ...widget.recipe.ingredients.map(
-                                (item) => Padding(
-                                  padding: const EdgeInsets.only(bottom: 6),
-                                  child: Align(
-                                    alignment: Alignment.centerLeft,
-                                    child: Text(
-                                      "• $item",
-                                      style: const TextStyle(
-                                        fontSize: 13,
-                                        height: 1.25,
+                            SizedBox(
+                              height: 140,
+                              child: widget.recipe.ingredients.isEmpty
+                                  ? const Align(
+                                      alignment: Alignment.centerLeft,
+                                      child: Text(
+                                        "No ingredients found.",
+                                        style:
+                                            TextStyle(fontSize: 13),
+                                      ),
+                                    )
+                                  : SingleChildScrollView(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: widget.recipe.ingredients
+                                            .map(
+                                              (item) => Padding(
+                                                padding:
+                                                    const EdgeInsets.only(
+                                                        bottom: 6),
+                                                child: Text(
+                                                  "• $item",
+                                                  style: const TextStyle(
+                                                    fontSize: 13,
+                                                    height: 1.25,
+                                                  ),
+                                                ),
+                                              ),
+                                            )
+                                            .toList(),
                                       ),
                                     ),
-                                  ),
-                                ),
-                              ),
+                            ),
                           ],
                         ),
                       ),
 
                       const Spacer(),
 
-                      // =======================
-                      // NAVIGATION ROW
-                      // =======================
+                      // NAVIGATION
                       Row(
                         children: [
                           Expanded(
@@ -225,14 +223,15 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
                           const SizedBox(width: 12),
                           Expanded(
                             child: ElevatedButton(
-                              onPressed: _currentStepIndex < totalSteps - 1
-                                  ? () {
-                                      setState(() {
-                                        _currentStepIndex++;
-                                      });
-                                      _speakCurrentStep();
-                                    }
-                                  : null,
+                              onPressed:
+                                  _currentStepIndex < totalSteps - 1
+                                      ? () {
+                                          setState(() {
+                                            _currentStepIndex++;
+                                          });
+                                          _speakCurrentStep();
+                                        }
+                                      : null,
                               child: const Text("Next"),
                             ),
                           ),
@@ -241,13 +240,13 @@ class _CookingModeScreenState extends State<CookingModeScreen> {
 
                       const SizedBox(height: 10),
 
-                      // =======================
-                      // Voice control (minimal)
-                      // =======================
+                      // VOICE
                       SizedBox(
                         width: double.infinity,
                         child: TextButton(
-                          onPressed: totalSteps == 0 ? null : _speakCurrentStep,
+                          onPressed: totalSteps == 0
+                              ? null
+                              : _speakCurrentStep,
                           child: const Text("🔊 Read this step"),
                         ),
                       ),
