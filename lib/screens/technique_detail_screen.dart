@@ -53,6 +53,11 @@ class TechniqueDetailScreen extends StatelessWidget {
                 .toString()
                 .trim();
 
+            final String? batchTip = (data['batchTip'] is String &&
+                    data['batchTip'].toString().trim().isNotEmpty)
+                ? data['batchTip'].toString().trim()
+                : null;
+
             List<String> normalizeList(dynamic value) {
               if (value == null) return [];
               if (value is List) {
@@ -81,18 +86,14 @@ class TechniqueDetailScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 10),
-
-                  // Title (smaller + premium)
                   Text(
                     title,
                     style: theme.textTheme.headlineSmall?.copyWith(
                       height: 1.1,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
-
                   const SizedBox(height: 12),
-
                   Text(
                     description,
                     style: theme.textTheme.bodyLarge?.copyWith(
@@ -100,18 +101,14 @@ class TechniqueDetailScreen extends StatelessWidget {
                       color: Colors.black87,
                     ),
                   ),
-
-                  const SizedBox(height: 18),
-
-                  // Steps
+                  const SizedBox(height: 16),
                   Text(
                     'How to do it',
                     style: theme.textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                   const SizedBox(height: 10),
-
                   if (steps.isEmpty)
                     Text(
                       'Steps coming soon.',
@@ -121,7 +118,6 @@ class TechniqueDetailScreen extends StatelessWidget {
                     )
                   else
                     ...List.generate(steps.length, (i) {
-                      final s = steps[i];
                       return Padding(
                         padding: const EdgeInsets.symmetric(vertical: 8),
                         child: Row(
@@ -130,13 +126,13 @@ class TechniqueDetailScreen extends StatelessWidget {
                             Text(
                               '${i + 1}.',
                               style: theme.textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                             const SizedBox(width: 10),
                             Expanded(
                               child: Text(
-                                s,
+                                steps[i],
                                 style: theme.textTheme.bodyLarge?.copyWith(
                                   height: 1.35,
                                 ),
@@ -146,41 +142,40 @@ class TechniqueDetailScreen extends StatelessWidget {
                         ),
                       );
                     }),
-
-                  const SizedBox(height: 18),
-
-                  // Ingredients
-                  if (ingredients.isNotEmpty) ...[
-                    Text(
-                      'Ingredients',
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
+                  const SizedBox(height: 14),
+                  if (ingredients.isNotEmpty)
+                    ExpansionTile(
+                      tilePadding: EdgeInsets.zero,
+                      title: Text(
+                        'Ingredients',
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 10),
-                    ...ingredients.map((ing) {
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 6),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text('•  '),
-                            Expanded(
-                              child: Text(
-                                ing,
-                                style: theme.textTheme.bodyLarge?.copyWith(
-                                  height: 1.3,
+                      children: ingredients.map((ing) {
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: 6,
+                            horizontal: 4,
+                          ),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text('•  '),
+                              Expanded(
+                                child: Text(
+                                  ing,
+                                  style: theme.textTheme.bodyLarge?.copyWith(
+                                    height: 1.3,
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
-                        ),
-                      );
-                    }),
-                  ],
-
-                  const SizedBox(height: 18),
-
+                            ],
+                          ),
+                        );
+                      }).toList(),
+                    ),
+                  const SizedBox(height: 14),
                   Text(
                     'Works well on stovetop, Instant Pot, or microwave (30–40 seconds).',
                     style: theme.textTheme.bodyMedium?.copyWith(
@@ -188,6 +183,48 @@ class TechniqueDetailScreen extends StatelessWidget {
                       height: 1.3,
                     ),
                   ),
+                  if (batchTip != null) ...[
+                    const SizedBox(height: 18),
+                    Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF9F5E8),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                          color: const Color(0xFFE6D9B8),
+                        ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              const Icon(
+                                Icons.inventory_2_outlined,
+                                size: 18,
+                                color: Color(0xFF8D6E63),
+                              ),
+                              const SizedBox(width: 6),
+                              Text(
+                                'Make Ahead Tip',
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            batchTip,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              height: 1.35,
+                              color: Colors.black87,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ],
               ),
             );
