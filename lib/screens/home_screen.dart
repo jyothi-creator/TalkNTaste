@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'flavor_boost_list_screen.dart';
 import 'recipe_library_screen.dart';
+
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -44,49 +46,39 @@ class HomeScreen extends StatelessWidget {
                   width: 1,
                 ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: const [
-                      Icon(
-                        Icons.auto_awesome,
-                        size: 18,
-                        color: Color(0xFFFFC107),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(16),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => FlavorBoostListScreen(
+                        familyId: 'jyothi_family',
                       ),
-                      SizedBox(width: 2),
-                      Icon(
-                        Icons.auto_awesome,
-                        size: 10,
-                        color: Color(0xFFFFE082),
-                      ),
-                      SizedBox(width: 8),
-                      Text(
-                        "Flavor Boost",
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      SizedBox(width: 4),
-                      Icon(
-                        Icons.chevron_right,
-                        size: 18,
-                        color: Colors.black54,
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 2),
-                  Text(
-                    "Subtle touches behind great flavor",
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.black54,
-                      height: 1.3,
                     ),
-                  ),
-                ],
+                  );
+                },
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: const [
+                    Text(
+                      "Flavor Boost",
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    SizedBox(height: 2),
+                    Text(
+                      "Subtle touches behind great flavor",
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Colors.black54,
+                        height: 1.3,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
 
