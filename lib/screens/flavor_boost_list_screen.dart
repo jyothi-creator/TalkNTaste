@@ -4,20 +4,13 @@ import 'package:flutter/material.dart';
 import 'technique_detail_screen.dart';
 
 class FlavorBoostListScreen extends StatelessWidget {
-  final String familyId;
-
-  const FlavorBoostListScreen({
-    super.key,
-    required this.familyId,
-  });
+  const FlavorBoostListScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
     final boostsRef = FirebaseFirestore.instance
-        .collection('families')
-        .doc(familyId)
         .collection('techniques')
         .where('category', isEqualTo: 'flavor_boost');
 
@@ -47,14 +40,14 @@ class FlavorBoostListScreen extends StatelessWidget {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Intro line
+                // Intro
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
                   child: Text(
-                    "Small techniques that quietly elevate extra flavors and aroma.",
+                    "Small techniques that quietly elevate flavor, aroma, and depth.",
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: Colors.black54,
-                      height: 1.3,
+                      height: 1.35,
                     ),
                   ),
                 ),
@@ -62,87 +55,119 @@ class FlavorBoostListScreen extends StatelessWidget {
                 // List
                 Expanded(
                   child: ListView.separated(
-                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+                    padding:
+                        const EdgeInsets.fromLTRB(16, 16, 16, 24),
                     itemCount: docs.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 12),
+                    separatorBuilder: (_, __) =>
+                        const SizedBox(height: 14),
                     itemBuilder: (context, index) {
-                      final data = docs[index].data();
+                      final doc = docs[index];
+                      final data = doc.data();
 
-                      final String title = (data['displayName'] ??
-                              data['title'] ??
-                              'Flavor Boost')
-                          .toString()
-                          .trim();
+                      final String title =
+                          (data['displayName'] ??
+                                  data['title'] ??
+                                  'Flavor Boost')
+                              .toString()
+                              .trim();
 
                       final String description =
-                          (data['description'] ?? '').toString().trim();
+                          (data['description'] ?? '')
+                              .toString()
+                              .trim();
 
                       return InkWell(
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius:
+                            BorderRadius.circular(18),
                         onTap: () {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (_) => TechniqueDetailScreen(
-                                familyId: familyId,
-                                techniqueId: docs[index].id,
+                              builder: (_) =>
+                                  TechniqueDetailScreen(
+                                techniqueId: doc.id,
                                 recipeTitle: 'Flavor Boost',
                               ),
                             ),
                           );
                         },
                         child: Container(
-                          padding: const EdgeInsets.all(14),
+                          padding:
+                              const EdgeInsets.all(18),
                           decoration: BoxDecoration(
                             color: Colors.white,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(
-                              color: Colors.grey.shade300,
-                            ),
+                            borderRadius:
+                                BorderRadius.circular(18),
+                            boxShadow: [
+                              BoxShadow(
+                                blurRadius: 12,
+                                offset:
+                                    const Offset(0, 6),
+                                color: Colors.black
+                                    .withOpacity(0.05),
+                              ),
+                            ],
                           ),
                           child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                            crossAxisAlignment:
+                                CrossAxisAlignment.start,
                             children: [
-                              // ⭐ Star visual
-                              Column(
-                                children: const [
-                                  Icon(
-                                    Icons.auto_awesome,
-                                    size: 18,
-                                    color: Color(0xFFFFC107),
-                                  ),
-                                  SizedBox(height: 2),
-                                  Icon(
-                                    Icons.auto_awesome,
-                                    size: 10,
-                                    color: Color(0xFFFFE082),
-                                  ),
-                                ],
+                              // Icon accent
+                              Container(
+                                padding:
+                                    const EdgeInsets.all(10),
+                                decoration: BoxDecoration(
+                                  color: const Color(
+                                          0xFFFFF3E0)
+                                      .withOpacity(0.8),
+                                  borderRadius:
+                                      BorderRadius
+                                          .circular(12),
+                                ),
+                                child: const Icon(
+                                  Icons.auto_awesome,
+                                  size: 20,
+                                  color: Color(
+                                      0xFFFFA000),
+                                ),
                               ),
 
-                              const SizedBox(width: 12),
+                              const SizedBox(width: 14),
 
-                              // Text content
+                              // Text
                               Expanded(
                                 child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment
+                                          .start,
                                   children: [
                                     Text(
                                       title,
-                                      style:
-                                          theme.textTheme.titleMedium?.copyWith(
-                                        fontWeight: FontWeight.w700,
+                                      style: theme
+                                          .textTheme
+                                          .titleMedium
+                                          ?.copyWith(
+                                        fontWeight:
+                                            FontWeight
+                                                .w700,
                                       ),
                                     ),
-                                    if (description.isNotEmpty) ...[
-                                      const SizedBox(height: 4),
+                                    if (description
+                                        .isNotEmpty) ...[
+                                      const SizedBox(
+                                          height: 6),
                                       Text(
                                         description,
                                         maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: theme.textTheme.bodyMedium
+                                        overflow:
+                                            TextOverflow
+                                                .ellipsis,
+                                        style: theme
+                                            .textTheme
+                                            .bodyMedium
                                             ?.copyWith(
-                                          color: Colors.black87,
+                                          color: Colors
+                                              .black87,
                                           height: 1.3,
                                         ),
                                       ),
@@ -155,7 +180,7 @@ class FlavorBoostListScreen extends StatelessWidget {
 
                               const Icon(
                                 Icons.chevron_right,
-                                color: Colors.black45,
+                                color: Colors.black38,
                               ),
                             ],
                           ),

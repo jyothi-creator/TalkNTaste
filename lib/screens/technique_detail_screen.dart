@@ -2,13 +2,11 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 class TechniqueDetailScreen extends StatelessWidget {
-  final String familyId;
   final String techniqueId;
   final String recipeTitle;
 
   const TechniqueDetailScreen({
     super.key,
-    required this.familyId,
     required this.techniqueId,
     required this.recipeTitle,
   });
@@ -18,8 +16,6 @@ class TechniqueDetailScreen extends StatelessWidget {
     final theme = Theme.of(context);
 
     final docRef = FirebaseFirestore.instance
-        .collection('families')
-        .doc(familyId)
         .collection('techniques')
         .doc(techniqueId);
 
@@ -53,10 +49,11 @@ class TechniqueDetailScreen extends StatelessWidget {
                 .toString()
                 .trim();
 
-            final String? batchTip = (data['batchTip'] is String &&
-                    data['batchTip'].toString().trim().isNotEmpty)
-                ? data['batchTip'].toString().trim()
-                : null;
+            final String? batchTip =
+                (data['batchTip'] is String &&
+                        data['batchTip'].toString().trim().isNotEmpty)
+                    ? data['batchTip'].toString().trim()
+                    : null;
 
             List<String> normalizeList(dynamic value) {
               if (value == null) return [];
@@ -86,6 +83,7 @@ class TechniqueDetailScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 10),
+
                   Text(
                     title,
                     style: theme.textTheme.headlineSmall?.copyWith(
@@ -94,6 +92,7 @@ class TechniqueDetailScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 12),
+
                   Text(
                     description,
                     style: theme.textTheme.bodyLarge?.copyWith(
@@ -102,6 +101,7 @@ class TechniqueDetailScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 16),
+
                   Text(
                     'How to do it',
                     style: theme.textTheme.titleLarge?.copyWith(
@@ -109,6 +109,7 @@ class TechniqueDetailScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 10),
+
                   if (steps.isEmpty)
                     Text(
                       'Steps coming soon.',
@@ -119,13 +120,16 @@ class TechniqueDetailScreen extends StatelessWidget {
                   else
                     ...List.generate(steps.length, (i) {
                       return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 8),
+                        padding:
+                            const EdgeInsets.symmetric(vertical: 8),
                         child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                          crossAxisAlignment:
+                              CrossAxisAlignment.start,
                           children: [
                             Text(
                               '${i + 1}.',
-                              style: theme.textTheme.titleMedium?.copyWith(
+                              style:
+                                  theme.textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -133,7 +137,8 @@ class TechniqueDetailScreen extends StatelessWidget {
                             Expanded(
                               child: Text(
                                 steps[i],
-                                style: theme.textTheme.bodyLarge?.copyWith(
+                                style:
+                                    theme.textTheme.bodyLarge?.copyWith(
                                   height: 1.35,
                                 ),
                               ),
@@ -142,7 +147,9 @@ class TechniqueDetailScreen extends StatelessWidget {
                         ),
                       );
                     }),
+
                   const SizedBox(height: 14),
+
                   if (ingredients.isNotEmpty)
                     ExpansionTile(
                       tilePadding: EdgeInsets.zero,
@@ -159,13 +166,15 @@ class TechniqueDetailScreen extends StatelessWidget {
                             horizontal: 4,
                           ),
                           child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                            crossAxisAlignment:
+                                CrossAxisAlignment.start,
                             children: [
                               const Text('•  '),
                               Expanded(
                                 child: Text(
                                   ing,
-                                  style: theme.textTheme.bodyLarge?.copyWith(
+                                  style:
+                                      theme.textTheme.bodyLarge?.copyWith(
                                     height: 1.3,
                                   ),
                                 ),
@@ -175,7 +184,9 @@ class TechniqueDetailScreen extends StatelessWidget {
                         );
                       }).toList(),
                     ),
+
                   const SizedBox(height: 14),
+
                   Text(
                     'Works well on stovetop, Instant Pot, or microwave (30–40 seconds).',
                     style: theme.textTheme.bodyMedium?.copyWith(
@@ -183,19 +194,22 @@ class TechniqueDetailScreen extends StatelessWidget {
                       height: 1.3,
                     ),
                   ),
+
                   if (batchTip != null) ...[
                     const SizedBox(height: 18),
                     Container(
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
                         color: const Color(0xFFF9F5E8),
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius:
+                            BorderRadius.circular(14),
                         border: Border.all(
                           color: const Color(0xFFE6D9B8),
                         ),
                       ),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment:
+                            CrossAxisAlignment.start,
                         children: [
                           Row(
                             children: [
@@ -207,8 +221,10 @@ class TechniqueDetailScreen extends StatelessWidget {
                               const SizedBox(width: 6),
                               Text(
                                 'Make Ahead Tip',
-                                style: theme.textTheme.titleMedium?.copyWith(
-                                  fontWeight: FontWeight.w600,
+                                style: theme.textTheme.titleMedium
+                                    ?.copyWith(
+                                  fontWeight:
+                                      FontWeight.w600,
                                 ),
                               ),
                             ],
@@ -216,7 +232,8 @@ class TechniqueDetailScreen extends StatelessWidget {
                           const SizedBox(height: 8),
                           Text(
                             batchTip,
-                            style: theme.textTheme.bodyMedium?.copyWith(
+                            style:
+                                theme.textTheme.bodyMedium?.copyWith(
                               height: 1.35,
                               color: Colors.black87,
                             ),

@@ -9,34 +9,55 @@ plugins {
 }
 
 android {
-    namespace = "com.example.talk_n_taste"
-    compileSdk = 34
-    
+    namespace = "com.talkntaste.app"
+
+
+    compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.example.talk_n_taste"
+        applicationId = "com.talkntaste.app"
+
+
         minSdk = flutter.minSdkVersion
-        targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        targetSdk = 35
+        versionCode = 2
+        versionName = "1.0.1"
     }
 
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+    signingConfigs {
+    create("release") {
+        storeFile = file("../upload-keystore.jks")
+        storePassword = "talkntaste"
+        keyAlias = "upload"
+        keyPassword = "talkntaste"
     }
+}
+
+buildTypes {
+    debug {
+        signingConfig = signingConfigs.getByName("debug")
+    }
+
+    release {
+        signingConfig = signingConfigs.getByName("release")
+        isMinifyEnabled = false
+        isShrinkResources = false
+    }
+}
+
+compileOptions {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
 
     kotlinOptions {
         jvmTarget = "17"
     }
-
-    buildTypes {
-        release {
-            signingConfig = signingConfigs.getByName("debug")
-        }
-    }
 }
 
+
+   
 
 flutter {
     source = "../.."

@@ -1,93 +1,99 @@
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class Recipe {
   final String id;
   final String title;
-  final List<String> ingredients;
-  final List<String> steps;
+  final String slug;
+  final String description;
 
-  /// stovetop | instant_pot | air_fryer | oven | no_cook | ...
+  final String cuisine;
+  final String? region; // ✅ NEW (optional)
+  final String diet;
   final String appliance;
 
-  /// vegetarian | non_veg
-  final String diet;
+  final int prepTimeMinutes;
+  final int cookTimeMinutes;
+  final int totalTimeMinutes;
 
-  /// e.g. ['indian']
-  final List<String> category;
+  final int servings;
+  final String difficulty;
 
-  /// Optional reference to a Flavor Boost / Technique
-  /// Stored as document ID under:
-  /// families/{familyId}/techniques/{techniqueId}
+  final List<String> ingredients;
+  final List<String> ingredientTokens;
+  final List<String> steps;
+  final List<String> tips;
+
+  final Map<String, dynamic>? nutrition;
+
+  final String imageUrl;
+  final List<String> tags;
+
+  final bool isFeatured;
+  final bool isPremium;
+
+  final String status;
   final String? techniqueId;
+
 
   Recipe({
     required this.id,
     required this.title,
-    required this.ingredients,
-    required this.steps,
-    required this.appliance,
+    required this.slug,
+    required this.description,
+    required this.cuisine,
+    this.region, // ✅ NEW
     required this.diet,
-    required this.category,
+    required this.appliance,
+    required this.prepTimeMinutes,
+    required this.cookTimeMinutes,
+    required this.totalTimeMinutes,
+    required this.servings,
+    required this.difficulty,
+    required this.ingredients,
+    required this.ingredientTokens,
+    required this.steps,
+    required this.tips,
+    required this.imageUrl,
+    required this.tags,
+    required this.isFeatured,
+    required this.isPremium,
+    required this.status,
+    this.nutrition,
     this.techniqueId,
+
   });
 
-  // ==========================
-  // Firestore → Recipe
-  // ==========================
   factory Recipe.fromFirestore(
-    QueryDocumentSnapshot<Map<String, dynamic>> doc,
-  ) {
+      QueryDocumentSnapshot<Map<String, dynamic>> doc) {
     final data = doc.data();
-
-    List<String> normalizeList(dynamic value) {
-      if (value == null) return [];
-
-      if (value is List) {
-        return value
-            .whereType<String>()
-            .map((e) => e.trim())
-            .where((e) => e.isNotEmpty)
-            .toList();
-      }
-
-      if (value is String) {
-        return value
-            .split(RegExp(r'\n|,'))
-            .map((e) => e.trim())
-            .where((e) => e.isNotEmpty)
-            .toList();
-      }
-
-      return [];
-    }
-
-    String normalizeDiet(dynamic value) {
-      if (value == null) return 'vegetarian';
-
-      final v = value.toString().toLowerCase().trim();
-
-      if (v == 'non-veg' || v == 'non_veg') return 'non_veg';
-      return 'vegetarian';
-    }
-
-    String normalizeAppliance(dynamic value) {
-      if (value == null) return 'NA';
-      final v = value.toString().trim();
-      if (v.isEmpty) return 'NA';
-      return v; // keep DB truth; UI formats display
-    }
 
     return Recipe(
       id: doc.id,
-      title: data['title'] ?? 'Untitled Recipe',
-      ingredients: normalizeList(data['ingredients']),
-      steps: normalizeList(data['steps']),
-      appliance: normalizeAppliance(data['appliance']), // ✅ no stovetop fallback
-      diet: normalizeDiet(data['diet']),
-      category: (data['category'] is List)
-          ? List<String>.from(data['category'])
-          : [],
-      techniqueId: data['techniqueId'], // ✅ correct reference field
+      title: data['title'] ?? '',
+      slug: data['slug'] ?? '',
+      description: data['description'] ?? '',
+      cuisine: data['cuisine'] ?? '',
+      region: data['region'], // ✅ NEW (safe if null)
+      diet: data['diet'] ?? '',
+      appliance: data['appliance'] ?? '',
+      prepTimeMinutes: data['prepTimeMinutes'] ?? 0,
+      cookTimeMinutes: data['cookTimeMinutes'] ?? 0,
+      totalTimeMinutes: data['totalTimeMinutes'] ?? 0,
+      servings: data['servings'] ?? 1,
+      difficulty: data['difficulty'] ?? 'easy',
+      ingredients: List<String>.from(data['ingredients'] ?? []),
+      ingredientTokens: List<String>.from(data['ingredientTokens'] ?? []),
+      steps: List<String>.from(data['steps'] ?? []),
+      tips: List<String>.from(data['tips'] ?? []),
+      imageUrl: data['imageUrl'] ?? '',
+      tags: List<String>.from(data['tags'] ?? []),
+      isFeatured: data['isFeatured'] ?? false,
+      isPremium: data['isPremium'] ?? false,
+      status: data['status'] ?? 'published',
+      nutrition: data['nutrition'],
+      techniqueId: data['techniqueId'] as String?,
+
     );
   }
 }
